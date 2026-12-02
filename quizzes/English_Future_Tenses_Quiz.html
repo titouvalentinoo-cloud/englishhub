@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Future Tenses Quiz | اختبار الأزمنة المستقبلية</title>
+    <style>
+        :root {
+            --navy: #1E3A8A;
+            --teal: #0D9488;
+            --bg: #F8FAFC;
+            --card: #FFFFFF;
+            --border: #CBD5E1;
+            --correct: #16A34A;
+            --correct-bg: #DCFCE7;
+            --wrong: #DC2626;
+            --wrong-bg: #FEE2E2;
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg); margin: 0; padding: 20px 12px; color: #1E293B; }
+        .container { max-width: 720px; margin: 0 auto; }
+        .header {
+            background: linear-gradient(135deg, var(--navy), var(--teal));
+            color: white;
+            padding: 24px 20px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .header h1 { margin: 0 0 8px 0; font-size: 24px; }
+        .header p { margin: 0; opacity: 0.9; font-size: 15px; }
+        .part-title {
+            background: #EFF6FF;
+            border-left: 5px solid var(--navy);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            color: var(--navy);
+            margin: 28px 0 16px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .ex-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .ex-header {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--teal);
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #F1F5F9;
+        }
+        .q-block { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px dashed #E2E8F0; }
+        .q-block:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+        .q-text { font-weight: 600; margin-bottom: 10px; line-height: 1.5; font-size: 15.5px; }
+        .options { display: grid; gap: 8px; }
+        .opt-label {
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-size: 15px;
+        }
+        .opt-label:hover { background: #F1F5F9; border-color: #94A3B8; }
+        .opt-label input { margin-right: 12px; transform: scale(1.15); accent-color: var(--navy); }
+        .text-input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .text-input:focus { border-color: var(--navy); }
+        .feedback {
+            display: none;
+            margin-top: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .feedback.correct { display: block; background: var(--correct-bg); color: var(--correct); }
+        .feedback.wrong { display: block; background: var(--wrong-bg); color: var(--wrong); }
+        .btn-submit {
+            width: 100%;
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 17px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(30, 58, 138, 0.25);
+            transition: background 0.2s;
+            margin-top: 10px;
+        }
+        .btn-submit:hover { background: #1e40af; }
+        #score-banner {
+            display: none;
+            margin-top: 24px;
+            padding: 20px;
+            border-radius: 14px;
+            text-align: center;
+            background: #1E293B;
+            color: white;
+        }
+        #score-banner h2 { margin: 0 0 8px 0; color: #FBBF24; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>English Future Tenses Quiz | اختبار الأزمنة المستقبلية</h1>
+        <p>Future Simple • Future Continuous • Future Perfect • Future Perfect Continuous</p>
+    </div>
+
+    <form id="quizForm">
+        <!-- PART 1 -->
+        <div class="part-title">
+            <span>Part 1: Choose the Correct Answer</span>
+            <span dir="rtl">اختر الإجابة الصحيحة</span>
+        </div>
+
+        <div class="ex-card" id="ex1">
+            <div class="ex-header">Exercise 1: Future Simple & Future Continuous</div>
+            <div class="q-block" data-type="mc" data-ans="a" data-exp="Correct: a) will help (Spontaneous decision made at the moment of speaking)">
+                <div class="q-text">1. Those bags look very heavy! Wait a second, I __________ you carry them.</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q1" value="a"> a) will help</label>
+                    <label class="opt-label"><input type="radio" name="q1" value="b"> b) will be helping</label>
+                    <label class="opt-label"><input type="radio" name="q1" value="c"> c) will have helped</label>
+                    <label class="opt-label"><input type="radio" name="q1" value="d"> d) will have been helping</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="b" data-exp="Correct: b) will be flying (Action in progress at a specific moment in the future)">
+                <div class="q-text">2. At this time tomorrow, we __________ over the ocean on our way to Spain.</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q2" value="a"> a) will fly</label>
+                    <label class="opt-label"><input type="radio" name="q2" value="b"> b) will be flying</label>
+                    <label class="opt-label"><input type="radio" name="q2" value="c"> c) will have flown</label>
+                    <label class="opt-label"><input type="radio" name="q2" value="d"> d) fly</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="c" data-exp="Correct: c) is going to rain (Prediction based on clear present evidence - dark clouds)">
+                <div class="q-text">3. Look at those dark clouds in the sky! It __________ soon.</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q3" value="a"> a) will be raining</label>
+                    <label class="opt-label"><input type="radio" name="q3" value="b"> b) will have rained</label>
+                    <label class="opt-label"><input type="radio" name="q3" value="c"> c) is going to rain</label>
+                    <label class="opt-label"><input type="radio" name="q3" value="d"> d) rained</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="b" data-exp="Correct: b) will be studying (Ongoing action at 8:00 PM tonight)">
+                <div class="q-text">4. Please don't call me at 8:00 PM tonight because I __________ for my exam.</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q4" value="a"> a) study</label>
+                    <label class="opt-label"><input type="radio" name="q4" value="b"> b) will be studying</label>
+                    <label class="opt-label"><input type="radio" name="q4" value="c"> c) will have studied</label>
+                    <label class="opt-label"><input type="radio" name="q4" value="d"> d) studied</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <div class="ex-card" id="ex2">
+            <div class="ex-header">Exercise 2: Future Perfect & Future Perfect Continuous</div>
+            <div class="q-block" data-type="mc" data-ans="c" data-exp="Correct: c) will have finished (Action completed before a future deadline - 'By next Friday')">
+                <div class="q-text">1. By next Friday, the engineers __________ the entire bridge project.</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q5" value="a"> a) will finish</label>
+                    <label class="opt-label"><input type="radio" name="q5" value="b"> b) will be finishing</label>
+                    <label class="opt-label"><input type="radio" name="q5" value="c"> c) will have finished</label>
+                    <label class="opt-label"><input type="radio" name="q5" value="d"> d) are finishing</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="d" data-exp="Correct: d) will have been teaching (Emphasizes duration 'for ten years' up to a future point)">
+                <div class="q-text">2. By 2030, Sarah __________ English at this school for ten years.</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q6" value="a"> a) will teach</label>
+                    <label class="opt-label"><input type="radio" name="q6" value="b"> b) will be teaching</label>
+                    <label class="opt-label"><input type="radio" name="q6" value="c"> c) will have taught</label>
+                    <label class="opt-label"><input type="radio" name="q6" value="d"> d) will have been teaching</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="c" data-exp="Correct: c) will have left (Action completed before you arrive at the station)">
+                <div class="q-text">3. Hurry up! By the time we reach the station, the train __________ already __________.</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q7" value="a"> a) will / leave</label>
+                    <label class="opt-label"><input type="radio" name="q7" value="b"> b) will / be leaving</label>
+                    <label class="opt-label"><input type="radio" name="q7" value="c"> c) will / have left</label>
+                    <label class="opt-label"><input type="radio" name="q7" value="d"> d) is / leaving</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="d" data-exp="Correct: d) will have been waiting (Continuous duration 'for two hours' up to 6 PM)">
+                <div class="q-text">4. When the plane finally lands at 6:00 PM, we __________ at the airport for two hours.</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q8" value="a"> a) will wait</label>
+                    <label class="opt-label"><input type="radio" name="q8" value="b"> b) will be waiting</label>
+                    <label class="opt-label"><input type="radio" name="q8" value="c"> c) waited</label>
+                    <label class="opt-label"><input type="radio" name="q8" value="d"> d) will have been waiting</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- PART 2 -->
+        <div class="part-title">
+            <span>Part 2: Complete with the Verb in Parentheses</span>
+            <span dir="rtl">ضع الفعل في الزمن الصحيح</span>
+        </div>
+
+        <div class="ex-card" id="ex3">
+            <div class="ex-header">Exercise 3: Future Simple & Future Continuous</div>
+            <div class="q-block" data-type="text" data-ans="will call|'ll call" data-exp="Correct answer: will call (Promise / Future Simple)">
+                <div class="q-text">1. I promise I __________ (call) you as soon as I arrive home tonight.</div>
+                <input type="text" class="text-input" placeholder="Type the correct verb form...">
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="text" data-ans="will be working|'ll be working" data-exp="Correct answer: will be working (In progress at 10:00 AM tomorrow)">
+                <div class="q-text">2. Tomorrow at 10:00 AM, my father __________ (work) in his office.</div>
+                <input type="text" class="text-input" placeholder="Type the correct verb form...">
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="text" data-ans="are going to visit" data-exp="Correct answer: are going to visit (Planned intention for next weekend)">
+                <div class="q-text">3. We have already bought the tickets; we __________ (going to / visit) our aunt next weekend.</div>
+                <input type="text" class="text-input" placeholder="Type the correct verb form...">
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="text" data-ans="will be sleeping|'ll be sleeping" data-exp="Correct answer: will be sleeping (Ongoing action at midnight)">
+                <div class="q-text">4. Don't make any noise after midnight because everyone __________ (sleep).</div>
+                <input type="text" class="text-input" placeholder="Type the correct verb form...">
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <div class="ex-card" id="ex4">
+            <div class="ex-header">Exercise 4: Future Perfect & Future Perfect Continuous</div>
+            <div class="q-block" data-type="text" data-ans="will have read|'ll have read" data-exp="Correct answer: will have read (Completed before the end of the month)">
+                <div class="q-text">1. By the end of this month, I __________ (read) all five books on the list.</div>
+                <input type="text" class="text-input" placeholder="Type the correct verb form...">
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="text" data-ans="will have been running|'ll have been running" data-exp="Correct answer: will have been running (Duration of 3 hours up to 11 AM)">
+                <div class="q-text">2. By 11:00 AM, the marathon athletes __________ (run) for three hours.</div>
+                <input type="text" class="text-input" placeholder="Type the correct verb form...">
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="text" data-ans="will have graduated|'ll have graduated" data-exp="Correct answer: will have graduated (Completed before next summer)">
+                <div class="q-text">3. She __________ (graduate) from university before next summer.</div>
+                <input type="text" class="text-input" placeholder="Type the correct verb form...">
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="text" data-ans="will have been living|'ll have been living" data-exp="Correct answer: will have been living (Duration of 5 years by next June)">
+                <div class="q-text">4. Next June, they __________ (live) in this city for five years.</div>
+                <input type="text" class="text-input" placeholder="Type the correct verb form...">
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- PART 3 -->
+        <div class="part-title">
+            <span>Part 3: Which Sentence is Correct?</span>
+            <span dir="rtl">أي جملة صحيحة؟</span>
+        </div>
+
+        <div class="ex-card" id="ex5">
+            <div class="ex-header">Exercise 5</div>
+            <div class="q-block" data-type="mc" data-ans="b" data-exp="Correct: b) She will travel to London next week. (After 'will', always use base verb without 'to' or '-s')">
+                <div class="q-text">1. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q17" value="a"> a) She will travels to London next week.</label>
+                    <label class="opt-label"><input type="radio" name="q17" value="b"> b) She will travel to London next week.</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="a" data-exp="Correct: a) At 9 PM tomorrow, I will be watching the match. ('will be + verb-ing' for Future Continuous)">
+                <div class="q-text">2. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q18" value="a"> a) At 9 PM tomorrow, I will be watching the match.</label>
+                    <label class="opt-label"><input type="radio" name="q18" value="b"> b) At 9 PM tomorrow, I will watching the match.</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="b" data-exp="Correct: b) By tomorrow evening, he will have written the report. ('will have + V3')">
+                <div class="q-text">3. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q19" value="a"> a) By tomorrow evening, he will has written the report.</label>
+                    <label class="opt-label"><input type="radio" name="q19" value="b"> b) By tomorrow evening, he will have written the report.</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="a" data-exp="Correct: a) I will call you when I arrive. (After 'when' in future time clauses, use Present Simple, not 'will')">
+                <div class="q-text">4. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q20" value="a"> a) I will call you when I arrive.</label>
+                    <label class="opt-label"><input type="radio" name="q20" value="b"> b) I will call you when I will arrive.</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <div class="ex-card" id="ex6">
+            <div class="ex-header">Exercise 6</div>
+            <div class="q-block" data-type="mc" data-ans="a" data-exp="Correct: a) By 2028, they will have been building the stadium for four years. ('will have been + V-ing')">
+                <div class="q-text">1. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q21" value="a"> a) By 2028, they will have been building the stadium for four years.</label>
+                    <label class="opt-label"><input type="radio" name="q21" value="b"> b) By 2028, they will been building the stadium for four years.</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="b" data-exp="Correct: b) They are going to buy a new car next month. ('They' takes 'are', followed by 'going to + base verb')">
+                <div class="q-text">2. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q22" value="a"> a) They are going to bought a new car next month.</label>
+                    <label class="opt-label"><input type="radio" name="q22" value="b"> b) They are going to buy a new car next month.</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="a" data-exp="Correct: a) Will you be using your laptop tonight? (Correct Future Continuous question order)">
+                <div class="q-text">3. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q23" value="a"> a) Will you be using your laptop tonight?</label>
+                    <label class="opt-label"><input type="radio" name="q23" value="b"> b) Will you using your laptop tonight?</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="b" data-exp="Correct: b) By the time you wake up, I will have already left. (Action completed before a future moment)">
+                <div class="q-text">4. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q24" value="a"> a) By the time you wake up, I have already left.</label>
+                    <label class="opt-label"><input type="radio" name="q24" value="b"> b) By the time you wake up, I will have already left.</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <button type="button" class="btn-submit" onclick="checkQuiz()">Check My Answers / تصحيح الإجابات</button>
+    </form>
+
+    <div id="score-banner">
+        <h2 id="score-text">Your Score: 0 / 24</h2>
+        <p id="score-msg"></p>
+    </div>
+</div>
+
+<script>
+function checkQuiz() {
+    const blocks = document.querySelectorAll('.q-block');
+    let score = 0;
+    const total = blocks.length;
+
+    blocks.forEach(block => {
+        const type = block.getAttribute('data-type');
+        const ans = block.getAttribute('data-ans');
+        const exp = block.getAttribute('data-exp');
+        const fb = block.querySelector('.feedback');
+        let isCorrect = false;
+
+        if (type === 'mc') {
+            const checked = block.querySelector('input[type="radio"]:checked');
+            if (checked && checked.value === ans) {
+                isCorrect = true;
+            }
+        } else if (type === 'text') {
+            const input = block.querySelector('.text-input');
+            const userVal = input.value.trim().toLowerCase().replace(/\s+/g, ' ');
+            const validAnswers = ans.split('|').map(a => a.toLowerCase());
+            if (validAnswers.includes(userVal)) {
+                isCorrect = true;
+            }
+        }
+
+        if (isCorrect) {
+            score++;
+            fb.className = 'feedback correct';
+            fb.textContent = '✅ ' + exp;
+        } else {
+            fb.className = 'feedback wrong';
+            fb.textContent = '❌ ' + exp;
+        }
+    });
+
+    const banner = document.getElementById('score-banner');
+    const scoreText = document.getElementById('score-text');
+    const scoreMsg = document.getElementById('score-msg');
+    banner.style.display = 'block';
+    scoreText.textContent = `Your Score: ${score} / ${total} (${Math.round((score/total)*100)}%)`;
+    if (score === total) {
+        scoreMsg.textContent = '🎉 Perfect Score! Amazing job! ممتاز جداً';
+    } else if (score >= 18) {
+        scoreMsg.textContent = '👏 Great job! You know the future tenses well.';
+    } else {
+        scoreMsg.textContent = '💪 Keep practicing! Review the corrections above.';
+    }
+    banner.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

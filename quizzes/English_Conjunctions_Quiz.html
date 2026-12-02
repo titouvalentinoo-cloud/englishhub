@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Conjunctions Master Hub | منصة اختبارات أدوات الربط</title>
+    <style>
+        :root {
+            --navy: #1E3A8A;
+            --teal: #0D9488;
+            --bg: #F8FAFC;
+            --card: #FFFFFF;
+            --border: #CBD5E1;
+            --correct: #16A34A;
+            --correct-bg: #DCFCE7;
+            --wrong: #DC2626;
+            --wrong-bg: #FEE2E2;
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
+        body { background-color: var(--bg); padding: 20px 12px; color: #1E293B; }
+        .container { max-width: 800px; margin: 0 auto; }
+
+        /* Top Header */
+        .header {
+            background: linear-gradient(135deg, var(--navy), var(--teal));
+            color: white;
+            padding: 26px 20px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+        }
+        .header h1 { font-size: 24px; margin-bottom: 8px; font-weight: 800; }
+        .header p { font-size: 15px; opacity: 0.95; }
+
+        /* Navigation Menu View */
+        #menu-view { display: block; }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+        @media (min-width: 600px) {
+            .menu-grid { grid-template-columns: 1fr 1fr; }
+        }
+        .menu-card {
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            border-radius: 14px;
+            padding: 18px 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .menu-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--teal);
+            box-shadow: 0 6px 16px rgba(13, 148, 136, 0.15);
+        }
+        .card-num {
+            display: inline-block;
+            background: #EFF6FF;
+            color: var(--navy);
+            font-weight: 800;
+            font-size: 13px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            align-self: flex-start;
+        }
+        .card-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+        .card-sub {
+            font-size: 14px;
+            color: #64748B;
+            line-height: 1.4;
+            margin-bottom: 14px;
+        }
+        .card-btn {
+            background: var(--teal);
+            color: white;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            border: none;
+        }
+
+        /* Quiz Detail View */
+        #quiz-view { display: none; }
+        .quiz-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background: #EFF6FF;
+            padding: 12px 18px;
+            border-radius: 12px;
+            border-left: 5px solid var(--navy);
+        }
+        .btn-back {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn-back:hover { opacity: 0.9; }
+
+        .part-title {
+            background: #F1F5F9;
+            border-left: 4px solid var(--teal);
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-weight: bold;
+            color: var(--navy);
+            margin: 22px 0 14px 0;
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+        }
+        .ex-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+        .ex-header {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--teal);
+            margin-bottom: 14px;
+            padding-bottom: 6px;
+            border-bottom: 1.5px solid #F1F5F9;
+        }
+        .q-block { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px dashed #E2E8F0; }
+        .q-block:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+        .q-text { font-weight: 600; margin-bottom: 10px; font-size: 15px; line-height: 1.5; }
+        .options { display: grid; gap: 8px; }
+        .opt-label {
+            display: flex;
+            align-items: center;
+            padding: 9px 12px;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14.5px;
+            transition: all 0.15s;
+        }
+        .opt-label:hover { background: #F8FAFC; border-color: #94A3B8; }
+        .opt-label input { margin-right: 10px; accent-color: var(--navy); transform: scale(1.1); }
+        .text-input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 8px;
+            font-size: 14.5px;
+            outline: none;
+        }
+        .text-input:focus { border-color: var(--navy); }
+        .feedback {
+            display: none;
+            margin-top: 8px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+        .feedback.correct { display: block; background: var(--correct-bg); color: var(--correct); }
+        .feedback.wrong { display: block; background: var(--wrong-bg); color: var(--wrong); }
+        
+        .btn-submit {
+            width: 100%;
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .btn-submit:hover { background: #1e40af; }
+        .score-banner {
+            display: none;
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            background: #1E293B;
+            color: white;
+        }
+        .score-banner h2 { color: #FBBF24; font-size: 20px; margin-bottom: 6px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>English Conjunctions Hub | منصة اختبارات أدوات الربط</h1>
+        <p>Choose any of the 7 sections to test your mastery (24 Questions each)</p>
+    </div>
+
+    <!-- MAIN MENU (SELECTION VIEW) -->
+    <div id="menu-view">
+        <div class="menu-grid">
+            <div class="menu-card" onclick="openSection(1)">
+                <div>
+                    <span class="card-num">Section 1</span>
+                    <div class="card-title">Adding & Alternatives</div>
+                    <div class="card-sub">الإضافة والبدائل<br>(and, or, both ... and, either ... or, not only ... but)</div>
+                </div>
+                <button class="card-btn">Start Quiz 1 &rarr;</button>
+            </div>
+
+            <div class="menu-card" onclick="openSection(2)">
+                <div>
+                    <span class="card-num">Section 2</span>
+                    <div class="card-title">Negative Addition & Contrast</div>
+                    <div class="card-sub">النفي والتضاد<br>(nor, neither ... nor, but, although, while, whereas, even though)</div>
+                </div>
+                <button class="card-btn">Start Quiz 2 &rarr;</button>
+            </div>
+
+            <div class="menu-card" onclick="openSection(3)">
+                <div>
+                    <span class="card-num">Section 3</span>
+                    <div class="card-title">Condition & Comparison</div>
+                    <div class="card-sub">الشرط والمقارنة<br>(if, unless, provided, given, as ... as, as if, than, as ... so)</div>
+                </div>
+                <button class="card-btn">Start Quiz 3 &rarr;</button>
+            </div>
+
+            <div class="menu-card" onclick="openSection(4)">
+                <div>
+                    <span class="card-num">Section 4</span>
+                    <div class="card-title">Cause, Purpose & Result</div>
+                    <div class="card-sub">السبب والغاية والنتيجة<br>(because, as, since, so that, in order that, such that)</div>
+                </div>
+                <button class="card-btn">Start Quiz 4 &rarr;</button>
+            </div>
+
+            <div class="menu-card" onclick="openSection(5)">
+                <div>
+                    <span class="card-num">Section 5</span>
+                    <div class="card-title">Time & Sequence</div>
+                    <div class="card-sub">الوقت والتعاقب الزمني<br>(when, while, before, until, after, since, once, where, rather than)</div>
+                </div>
+                <button class="card-btn">Start Quiz 5 &rarr;</button>
+            </div>
+
+            <div class="menu-card" onclick="openSection(6)">
+                <div>
+                    <span class="card-num">Section 6</span>
+                    <div class="card-title">Proportion, Degree & Exception</div>
+                    <div class="card-sub">النسبة والدرجة والاستثناء<br>(as ... so, the ... the, as far as, so ... that, except that, but that)</div>
+                </div>
+                <button class="card-btn">Start Quiz 6 &rarr;</button>
+            </div>
+
+            <div class="menu-card" onclick="openSection(7)">
+                <div>
+                    <span class="card-num">Section 7</span>
+                    <div class="card-title">Indirect Question & Respect</div>
+                    <div class="card-sub">السؤال غير المباشر والإشارة/الاحترام<br>(whether, if, whether ... or, in that)</div>
+                </div>
+                <button class="card-btn">Start Quiz 7 &rarr;</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUIZ VIEW CONTAINER -->
+    <div id="quiz-view">
+        <div class="quiz-top-bar">
+            <div>
+                <strong id="active-title" style="color: var(--navy); font-size: 17px;">Quiz Active</strong>
+                <div id="active-sub" style="font-size: 13.5px; color: #64748B;">24 Interactive Questions</div>
+            </div>
+            <button class="btn-back" onclick="backToMenu()">&larr; Choose Another Quiz</button>
+        </div>
+
+        <form id="activeQuizForm">
+            <div id="quiz-content-area"></div>
+            <button type="button" class="btn-submit" onclick="checkCurrentQuiz()">Check My Answers / تصحيح الإجابات</button>
+        </form>
+
+        <div id="score-banner" class="score-banner">
+            <h2 id="score-text">Your Score: 0 / 24</h2>
+            <p id="score-msg"></p>
+        </div>
+    </div>
+</div>
+
+<script>
+// Quiz data for all 7 sections (24 questions each)
+const quizData = {
+    1: {
+        title: "Section 1: Adding & Alternatives",
+        sub: "and • or • both ... and • either ... or • not only ... but",
+        questions: [
+            // Part 1: Ex 1
+            { part: 1, ex: 1, type: "mc", q: "1. I bought bread, milk, __________ eggs from the store.", opts: ["and", "or", "but", "nor"], a: "and", exp: "and (Adding items in a list)" },
+            { part: 1, ex: 1, type: "mc", q: "2. Would you like tea __________ coffee?", opts: ["and", "or", "but", "so"], a: "or", exp: "or (Choice alternative)" },
+            { part: 1, ex: 1, type: "mc", q: "3. She speaks __________ Arabic __________ English fluently.", opts: ["either ... or", "neither ... nor", "both ... and", "not only ... and"], a: "both ... and", exp: "both ... and (Addition correlation)" },
+            { part: 1, ex: 1, type: "mc", q: "4. You can __________ pay by cash __________ use your credit card.", opts: ["both ... or", "not only ... or", "neither ... and", "either ... or"], a: "either ... or", exp: "either ... or (Choice between two options)" },
+            // Part 1: Ex 2
+            { part: 1, ex: 2, type: "mc", q: "5. He is not only talented __________ also extremely polite.", opts: ["and", "but", "or", "nor"], a: "but", exp: "but (Pairs with not only)" },
+            { part: 1, ex: 2, type: "mc", q: "6. Both Karim __________ his brother play on the team.", opts: ["and", "or", "also", "with"], a: "and", exp: "and (Pairs with both)" },
+            { part: 1, ex: 2, type: "mc", q: "7. We can meet either today __________ tomorrow.", opts: ["and", "nor", "or", "but"], a: "or", exp: "or (Pairs with either)" },
+            { part: 1, ex: 2, type: "mc", q: "8. She won __________ the gold medal __________ set a new record.", opts: ["either ... or", "both ... or", "either ... but", "not only ... but"], a: "not only ... but", exp: "not only ... but (Adds two accomplishments)" },
+            // Part 2: Ex 3
+            { part: 2, ex: 3, type: "text", q: "9. Hurry up, __________ we will be late for the bus! (and / or)", a: "or", exp: "or (Alternative warning)" },
+            { part: 2, ex: 3, type: "text", q: "10. Sami went to the gym __________ practiced for an hour. (and / or)", a: "and", exp: "and (Adding consecutive action)" },
+            { part: 2, ex: 3, type: "text", q: "11. Do you want to study at home __________ in the library? (and / or)", a: "or", exp: "or (Alternative choice)" },
+            { part: 2, ex: 3, type: "text", q: "12. She is a dedicated student __________ a wonderful friend. (and / or)", a: "and", exp: "and (Addition)" },
+            // Part 2: Ex 4
+            { part: 2, ex: 4, type: "text", q: "13. The apartment is both spacious __________ clean.", a: "and", exp: "and (Pairs with both)" },
+            { part: 2, ex: 4, type: "text", q: "14. Either apologize to him __________ leave immediately.", a: "or", exp: "or (Pairs with either)" },
+            { part: 2, ex: 4, type: "text", q: "15. The smartphone is not only fast, __________ also very cheap.", a: "but", exp: "but (Pairs with not only)" },
+            { part: 2, ex: 4, type: "text", q: "16. Both the teacher __________ the students were ready.", a: "and", exp: "and (Pairs with both)" },
+            // Part 3: Ex 5
+            { part: 3, ex: 5, type: "mc", q: "17. Choose the correct sentence:", opts: ["You can choose either the blue shirt or the red one.", "You can choose either the blue shirt and the red one."], a: "You can choose either the blue shirt or the red one.", exp: "Correct pair: either ... or" },
+            { part: 3, ex: 5, type: "mc", q: "18. Choose the correct sentence:", opts: ["Both the laptop or the phone are charging.", "Both the laptop and the phone are charging."], a: "Both the laptop and the phone are charging.", exp: "Correct pair: both ... and" },
+            { part: 3, ex: 5, type: "mc", q: "19. Choose the correct sentence:", opts: ["He not only passed the exam but received high honors.", "He not only passed the exam and received high honors."], a: "He not only passed the exam but received high honors.", exp: "Correct pair: not only ... but" },
+            { part: 3, ex: 5, type: "mc", q: "20. Choose the correct sentence:", opts: ["You must submit the form either today but on Monday.", "You must submit the form either today or on Monday."], a: "You must submit the form either today or on Monday.", exp: "Correct pair: either ... or" },
+            // Part 3: Ex 6
+            { part: 3, ex: 6, type: "mc", q: "21. Choose the correct sentence:", opts: ["Would you prefer to travel by plane but by train?", "Would you prefer to travel by plane or by train?"], a: "Would you prefer to travel by plane or by train?", exp: "Choice uses 'or'" },
+            { part: 3, ex: 6, type: "mc", q: "22. Choose the correct sentence:", opts: ["She speaks both Spanish and Italian fluently.", "She speaks both Spanish nor Italian fluently."], a: "She speaks both Spanish and Italian fluently.", exp: "both pairs with and" },
+            { part: 3, ex: 6, type: "mc", q: "23. Choose the correct sentence:", opts: ["He not only sings well but also writes his own songs.", "He not only sings well or also writes his own songs."], a: "He not only sings well but also writes his own songs.", exp: "not only ... but also" },
+            { part: 3, ex: 6, type: "mc", q: "24. Choose the correct sentence:", opts: ["Take an umbrella, both you will get completely soaked.", "Take an umbrella, or you will get completely soaked."], a: "Take an umbrella, or you will get completely soaked.", exp: "Warning uses 'or'" }
+        ]
+    },
+    2: {
+        title: "Section 2: Negative Addition & Contrast",
+        sub: "nor • neither ... nor • but • although • while • whereas • even though",
+        questions: [
+            { part: 1, ex: 1, type: "mc", q: "1. He worked hard, __________ he could not finish the task on time.", opts: ["but", "and", "so", "or"], a: "but", exp: "but (Direct contrast)" },
+            { part: 1, ex: 1, type: "mc", q: "2. He does not drink coffee, __________ does he drink tea.", opts: ["or", "nor", "but", "while"], a: "nor", exp: "nor (Negative addition with inversion)" },
+            { part: 1, ex: 1, type: "mc", q: "3. __________ it was raining heavily, we enjoyed the football match.", opts: ["Because", "Since", "Although", "Unless"], a: "Although", exp: "Although (Conceding contrast)" },
+            { part: 1, ex: 1, type: "mc", q: "4. Ali prefers reading books, __________ his brother likes video games.", opts: ["because", "so", "and", "whereas"], a: "whereas", exp: "whereas (Direct contrast)" },
+            { part: 1, ex: 2, type: "mc", q: "5. __________ Sarah __________ Leila knew the answer.", opts: ["either ... or", "neither ... nor", "both ... and", "not only ... but"], a: "neither ... nor", exp: "neither ... nor (Negative pairing)" },
+            { part: 1, ex: 2, type: "mc", q: "6. She went to work __________ she was feeling very sick.", opts: ["even though", "because of", "in order that", "as far as"], a: "even though", exp: "even though (Strong contrast)" },
+            { part: 1, ex: 2, type: "mc", q: "7. Success is __________ about luck, __________ about dedication.", opts: ["both ... and", "neither ... nor", "not ... but", "either ... or"], a: "not ... but", exp: "not ... but (Corrective contrast)" },
+            { part: 1, ex: 2, type: "mc", q: "8. Although he was exhausted, __________ he continued running.", opts: ["so", "yet", "nor", "and"], a: "yet", exp: "yet (Pairs formally with although)" },
+            { part: 2, ex: 3, type: "text", q: "9. He cannot swim, __________ can he ride a bicycle. (nor / but)", a: "nor", exp: "nor" },
+            { part: 2, ex: 3, type: "text", q: "10. The phone is small, __________ it has a powerful camera. (but / nor)", a: "but", exp: "but" },
+            { part: 2, ex: 3, type: "text", q: "11. __________ the price was high, many people bought it. (although / while)", a: "although", exp: "although" },
+            { part: 2, ex: 3, type: "text", q: "12. Some students like math, __________ others prefer art. (while / nor)", a: "while", exp: "while (or whereas)" },
+            { part: 2, ex: 4, type: "text", q: "13. Neither the manager __________ the employees were satisfied.", a: "nor", exp: "nor (pairs with neither)" },
+            { part: 2, ex: 4, type: "text", q: "14. It was not a defeat, __________ a valuable lesson.", a: "but", exp: "but (pairs with not)" },
+            { part: 2, ex: 4, type: "text", q: "15. We went camping __________ it was freezing cold. (even though / but)", a: "even though", exp: "even though" },
+            { part: 2, ex: 4, type: "text", q: "16. Although it was hard, __________ they finished with precision.", a: "yet", exp: "yet" },
+            { part: 3, ex: 5, type: "mc", q: "17. Choose the correct sentence:", opts: ["Neither Omar or his brother attended.", "Neither Omar nor his brother attended."], a: "Neither Omar nor his brother attended.", exp: "neither pairs with nor" },
+            { part: 3, ex: 5, type: "mc", q: "18. Choose the correct sentence:", opts: ["He doesn't smoke, nor does he drink soda.", "He doesn't smoke, nor he drinks soda."], a: "He doesn't smoke, nor does he drink soda.", exp: "inversion after nor" },
+            { part: 3, ex: 5, type: "mc", q: "19. Choose the correct sentence:", opts: ["Although she was tired, but she completed it.", "Although she was tired, she completed it."], a: "Although she was tired, she completed it.", exp: "Do not use 'but' with although" },
+            { part: 3, ex: 5, type: "mc", q: "20. Choose the correct sentence:", opts: ["He is not an amateur, but a professional athlete.", "He is not an amateur, nor a professional athlete."], a: "He is not an amateur, but a professional athlete.", exp: "not ... but" },
+            { part: 3, ex: 6, type: "mc", q: "21. Choose the correct sentence:", opts: ["Even though he practiced every day, he felt nervous.", "Even though he practiced every day, but he felt nervous."], a: "Even though he practiced every day, he felt nervous.", exp: "No 'but' with even though" },
+            { part: 3, ex: 6, type: "mc", q: "22. Choose the correct sentence:", opts: ["The room was cheap, nor the food was very expensive.", "The room was cheap, while the food was very expensive."], a: "The room was cheap, while the food was very expensive.", exp: "while denotes contrast" },
+            { part: 3, ex: 6, type: "mc", q: "23. Choose the correct sentence:", opts: ["She wanted to travel abroad, nor she lacked the budget.", "She wanted to travel abroad, but she lacked the budget."], a: "She wanted to travel abroad, but she lacked the budget.", exp: "but" },
+            { part: 3, ex: 6, type: "mc", q: "24. Choose the correct sentence:", opts: ["This is metal, whereas that one is made of plastic.", "This is metal, neither that one is made of plastic."], a: "This is metal, whereas that one is made of plastic.", exp: "whereas" }
+        ]
+    },
+    3: {
+        title: "Section 3: Condition & Comparison",
+        sub: "if • unless • provided • given • as ... as • as if • than • as ... so",
+        questions: [
+            { part: 1, ex: 1, type: "mc", q: "1. You will pass the exam __________ you study consistently.", opts: ["if", "unless", "than", "as if"], a: "if", exp: "if (Condition)" },
+            { part: 1, ex: 1, type: "mc", q: "2. We cannot start the meeting __________ everyone arrives.", opts: ["if", "unless", "like", "than"], a: "unless", exp: "unless (if not)" },
+            { part: 1, ex: 1, type: "mc", q: "3. You may borrow the camera __________ you return it tomorrow.", opts: ["unless", "as if", "provided", "than"], a: "provided", exp: "provided (only if)" },
+            { part: 1, ex: 1, type: "mc", q: "4. __________ the heavy traffic today, arriving on time is hard.", opts: ["As", "Than", "Unless", "Given"], a: "Given", exp: "Given (Condition)" },
+            { part: 1, ex: 2, type: "mc", q: "5. He runs much faster __________ his teammates.", opts: ["as", "than", "like", "if"], a: "than", exp: "than (Comparative)" },
+            { part: 1, ex: 2, type: "mc", q: "6. This phone is __________ fast __________ that one.", opts: ["as ... as", "as ... so", "if ... then", "more ... as"], a: "as ... as", exp: "as ... as (Equative)" },
+            { part: 1, ex: 2, type: "mc", q: "7. He speaks confidently __________ he were the manager.", opts: ["unless", "than", "as if", "provided"], a: "as if", exp: "as if (Hypothetical manner)" },
+            { part: 1, ex: 2, type: "mc", q: "8. __________ you sow, __________ shall you reap.", opts: ["If ... then", "As ... so", "As ... as", "Either ... or"], a: "As ... so", exp: "As ... so (Proportional comparison)" },
+            { part: 2, ex: 3, type: "text", q: "9. You cannot enter __________ you show your ID card. (if / unless)", a: "unless", exp: "unless" },
+            { part: 2, ex: 3, type: "text", q: "10. We will cancel the match __________ the rain doesn't stop. (if / than)", a: "if", exp: "if" },
+            { part: 2, ex: 3, type: "text", q: "11. English grammar is simpler __________ some other languages. (than / like)", a: "than", exp: "than" },
+            { part: 2, ex: 3, type: "text", q: "12. He behaves just __________ a true professional. (like / unless)", a: "like", exp: "like" },
+            { part: 2, ex: 4, type: "text", q: "13. If you leave right now, __________ you will catch the bus.", a: "then", exp: "then (pairs with if)" },
+            { part: 2, ex: 4, type: "text", q: "14. She is as talented __________ her older sister.", a: "as", exp: "as (pairs with as)" },
+            { part: 2, ex: 4, type: "text", q: "15. You can join the trip __________ that you get permission. (provided / seeing)", a: "provided", exp: "provided" },
+            { part: 2, ex: 4, type: "text", q: "16. She looked at him as __________ she had never seen him before.", a: "if", exp: "if (as if)" },
+            { part: 3, ex: 5, type: "mc", q: "17. Choose the correct sentence:", opts: ["You will not succeed unless you put in continuous effort.", "You will not succeed unless you don't put in continuous effort."], a: "You will not succeed unless you put in continuous effort.", exp: "unless already carries negative meaning" },
+            { part: 3, ex: 5, type: "mc", q: "18. Choose the correct sentence:", opts: ["If you press this button, so the machine stops.", "If you press this button, then the machine stops."], a: "If you press this button, then the machine stops.", exp: "if ... then" },
+            { part: 3, ex: 5, type: "mc", q: "19. Choose the correct sentence:", opts: ["Seeing that it's getting dark, we should head home.", "Than it's getting dark, we should head home."], a: "Seeing that it's getting dark, we should head home.", exp: "Seeing that" },
+            { part: 3, ex: 5, type: "mc", q: "20. Choose the correct sentence:", opts: ["You can drive my car unless that you have a valid license.", "You can drive my car provided that you have a valid license."], a: "You can drive my car provided that you have a valid license.", exp: "provided that" },
+            { part: 3, ex: 6, type: "mc", q: "21. Choose the correct sentence:", opts: ["My brother is taller than me.", "My brother is taller as me."], a: "My brother is taller than me.", exp: "taller than" },
+            { part: 3, ex: 6, type: "mc", q: "22. Choose the correct sentence:", opts: ["He acted as than nothing had happened.", "He acted as if nothing had happened."], a: "He acted as if nothing had happened.", exp: "as if" },
+            { part: 3, ex: 6, type: "mc", q: "23. Choose the correct sentence:", opts: ["Today is not as hot as yesterday.", "Today is not as hot than yesterday."], a: "Today is not as hot as yesterday.", exp: "as ... as" },
+            { part: 3, ex: 6, type: "mc", q: "24. Choose the correct sentence:", opts: ["As one door closes, as another opens.", "As one door closes, so another opens."], a: "As one door closes, so another opens.", exp: "As ... so" }
+        ]
+    },
+    4: {
+        title: "Section 4: Cause, Purpose & Result",
+        sub: "because • as • since • so that • in order that • such that",
+        questions: [
+            { part: 1, ex: 1, type: "mc", q: "1. We stayed inside all afternoon __________ it was storming heavily.", opts: ["because", "so that", "such that", "unless"], a: "because", exp: "because (Cause)" },
+            { part: 1, ex: 1, type: "mc", q: "2. __________ it is getting very late, we should conclude the session now.", opts: ["So that", "Since", "In order that", "Such that"], a: "Since", exp: "Since (Known cause)" },
+            { part: 1, ex: 1, type: "mc", q: "3. He decided to rest __________ he felt completely exhausted after training.", opts: ["in order that", "so that", "as", "such that"], a: "as", exp: "as (Reason)" },
+            { part: 1, ex: 1, type: "mc", q: "4. She turned on the air conditioner __________ the room was uncomfortably hot.", opts: ["so that", "in order that", "such that", "because"], a: "because", exp: "because" },
+            { part: 1, ex: 2, type: "mc", q: "5. He left home early __________ he wouldn't miss his morning flight.", opts: ["so that", "because", "since", "as"], a: "so that", exp: "so that (Purpose)" },
+            { part: 1, ex: 2, type: "mc", q: "6. We sent reminders in advance __________ everyone might attend the workshop.", opts: ["because", "in order that", "since", "as"], a: "in order that", exp: "in order that (Formal purpose)" },
+            { part: 1, ex: 2, type: "mc", q: "7. The terms were modified __________ both parties reached an agreement.", opts: ["because", "as", "such that", "since"], a: "such that", exp: "such that (Result)" },
+            { part: 1, ex: 2, type: "mc", q: "8. Speak clearly and slowly __________ the entire audience understands you.", opts: ["since", "because", "as", "so that"], a: "so that", exp: "so that" },
+            { part: 2, ex: 3, type: "text", q: "9. He was late __________ his car broke down on the highway. (because / so that)", a: "because", exp: "because" },
+            { part: 2, ex: 3, type: "text", q: "10. __________ you know the way, you should lead the group. (since / in order that)", a: "since", exp: "since" },
+            { part: 2, ex: 3, type: "text", q: "11. We decided to eat indoors __________ it started raining suddenly. (as / so that)", a: "as", exp: "as" },
+            { part: 2, ex: 3, type: "text", q: "12. The teacher congratulated Omar __________ he scored the highest mark. (because / such that)", a: "because", exp: "because" },
+            { part: 2, ex: 4, type: "text", q: "13. She writes daily notes so __________ she won't forget deadlines.", a: "that", exp: "that (so that)" },
+            { part: 2, ex: 4, type: "text", q: "14. They saved money every month in __________ that they could buy a home.", a: "order", exp: "order (in order that)" },
+            { part: 2, ex: 4, type: "text", q: "15. The software was configured __________ that no data would be lost.", a: "such", exp: "such (such that)" },
+            { part: 2, ex: 4, type: "text", q: "16. Wear warm clothes __________ you don't catch a cold. (so that / because)", a: "so that", exp: "so that" },
+            { part: 3, ex: 5, type: "mc", q: "17. Choose the correct sentence:", opts: ["He wore sunglasses because the bright sun wouldn't hurt his eyes.", "He wore sunglasses so that the bright sun wouldn't hurt his eyes."], a: "He wore sunglasses so that the bright sun wouldn't hurt his eyes.", exp: "Purpose with modal uses so that" },
+            { part: 3, ex: 5, type: "mc", q: "18. Choose the correct sentence:", opts: ["She stayed at home because she caught the flu.", "She stayed at home so that she caught the flu."], a: "She stayed at home because she caught the flu.", exp: "Cause uses because" },
+            { part: 3, ex: 5, type: "mc", q: "19. Choose the correct sentence:", opts: ["Since you are ready, let's start the presentation right away.", "In order that you are ready, let's start the presentation right away."], a: "Since you are ready, let's start the presentation right away.", exp: "Since gives the reason" },
+            { part: 3, ex: 5, type: "mc", q: "20. Choose the correct sentence:", opts: ["He lowered his voice since he wouldn't disturb his baby.", "He lowered his voice in order that he wouldn't disturb his baby."], a: "He lowered his voice in order that he wouldn't disturb his baby.", exp: "in order that" },
+            { part: 3, ex: 6, type: "mc", q: "21. Choose the correct sentence:", opts: ["As the store was closed, we returned home.", "Such that the store was closed, we returned home."], a: "As the store was closed, we returned home.", exp: "As" },
+            { part: 3, ex: 6, type: "mc", q: "22. Choose the correct sentence:", opts: ["The schedule was arranged as every speaker had thirty minutes.", "The schedule was arranged such that every speaker had thirty minutes."], a: "The schedule was arranged such that every speaker had thirty minutes.", exp: "such that" },
+            { part: 3, ex: 6, type: "mc", q: "23. Choose the correct sentence:", opts: ["We took an umbrella so that we wouldn't get soaked by the rain.", "We took an umbrella such that we wouldn't get soaked by the rain."], a: "We took an umbrella so that we wouldn't get soaked by the rain.", exp: "so that" },
+            { part: 3, ex: 6, type: "mc", q: "24. Choose the correct sentence:", opts: ["I didn't call you in order that my battery died completely.", "I didn't call you because my battery died completely."], a: "I didn't call you because my battery died completely.", exp: "because" }
+        ]
+    },
+    5: {
+        title: "Section 5: Time & Sequence",
+        sub: "when • while • before • until • after • since • once • where • rather than",
+        questions: [
+            { part: 1, ex: 1, type: "mc", q: "1. She was listening to music __________ she was writing her essay.", opts: ["while", "until", "before", "rather than"], a: "while", exp: "while (Simultaneous continuous actions)" },
+            { part: 1, ex: 1, type: "mc", q: "2. Always turn off the lights __________ you leave the room.", opts: ["where", "before", "since", "while"], a: "before", exp: "before (Earlier action)" },
+            { part: 1, ex: 1, type: "mc", q: "3. Please stay in your seat __________ the airplane comes to a complete stop.", opts: ["after", "rather than", "until", "wherever"], a: "until", exp: "until (Duration limit)" },
+            { part: 1, ex: 1, type: "mc", q: "4. __________ the exams are over, we can finally take a relaxing break.", opts: ["Before", "Until", "Where", "Now that"], a: "Now that", exp: "Now that" },
+            { part: 1, ex: 2, type: "mc", q: "5. __________ you finish your homework, you can play video games.", opts: ["rather than", "Once", "Till", "Before"], a: "Once", exp: "Once (Just after)" },
+            { part: 1, ex: 2, type: "mc", q: "6. Leave the documents __________ the team can easily find them.", opts: ["where", "sooner than", "until", "while"], a: "where", exp: "where (Place)" },
+            { part: 1, ex: 2, type: "mc", q: "7. He chose to walk __________ take the crowded bus.", opts: ["since", "while", "rather than", "when"], a: "rather than", exp: "rather than (Preference)" },
+            { part: 1, ex: 2, type: "mc", q: "8. I haven't seen my childhood friend __________ we graduated from high school.", opts: ["before", "since", "wherever", "rather than"], a: "since", exp: "since" },
+            { part: 2, ex: 3, type: "text", q: "9. We went out for ice cream __________ the football match ended. (after / until)", a: "after", exp: "after" },
+            { part: 2, ex: 3, type: "text", q: "10. We waited at the station __________ the last train arrived. (until / after)", a: "until", exp: "until (or till)" },
+            { part: 2, ex: 3, type: "text", q: "11. Review your answers carefully __________ you click submit. (before / since)", a: "before", exp: "before" },
+            { part: 2, ex: 3, type: "text", q: "12. Feel free to call me __________ you need help with your studies. (whenever / rather than)", a: "whenever", exp: "whenever" },
+            { part: 2, ex: 4, type: "text", q: "13. You can sit __________ you find an empty chair. (wherever / rather than)", a: "wherever", exp: "wherever" },
+            { part: 2, ex: 4, type: "text", q: "14. __________ that the bell rang, the students packed their bags. (Immediately / Since)", a: "immediately", exp: "immediately" },
+            { part: 2, ex: 4, type: "text", q: "15. No sooner __________ he arrived home did the storm begin.", a: "than", exp: "than (sooner than)" },
+            { part: 2, ex: 4, type: "text", q: "16. __________ the gate opens, everyone will walk inside orderly. (Once / Rather than)", a: "once", exp: "once (or when)" },
+            { part: 3, ex: 5, type: "mc", q: "17. Choose the correct sentence:", opts: ["She washed her hands before having dinner.", "She washed her hands until having dinner."], a: "She washed her hands before having dinner.", exp: "before" },
+            { part: 3, ex: 5, type: "mc", q: "18. Choose the correct sentence:", opts: ["He waited after his mother arrived at the gate.", "He waited until his mother arrived at the gate."], a: "He waited until his mother arrived at the gate.", exp: "until" },
+            { part: 3, ex: 5, type: "mc", q: "19. Choose the correct sentence:", opts: ["As soon as the rain stopped, they went outside.", "As soon that the rain stopped, they went outside."], a: "As soon as the rain stopped, they went outside.", exp: "as soon as" },
+            { part: 3, ex: 5, type: "mc", q: "20. Choose the correct sentence:", opts: ["Now when we have arrived, let's unpack our bags.", "Now that we have arrived, let's unpack our bags."], a: "Now that we have arrived, let's unpack our bags.", exp: "Now that" },
+            { part: 3, ex: 6, type: "mc", q: "21. Choose the correct sentence:", opts: ["Stay right where you are until I get there.", "Stay right rather than you are until I get there."], a: "Stay right where you are until I get there.", exp: "where" },
+            { part: 3, ex: 6, type: "mc", q: "22. Choose the correct sentence:", opts: ["He decided to cook at home sooner than eat out.", "He decided to cook at home rather than eat out."], a: "He decided to cook at home rather than eat out.", exp: "rather than" },
+            { part: 3, ex: 6, type: "mc", q: "23. Choose the correct sentence:", opts: ["Wherever you travel in Algeria, people are welcoming.", "Whenever you travel where Algeria, people are welcoming."], a: "Wherever you travel in Algeria, people are welcoming.", exp: "Wherever" },
+            { part: 3, ex: 6, type: "mc", q: "24. Choose the correct sentence:", opts: ["Before you understand the rules, the game becomes easy.", "Once you understand the rules, the game becomes easy."], a: "Once you understand the rules, the game becomes easy.", exp: "Once" }
+        ]
+    },
+    6: {
+        title: "Section 6: Proportion, Degree & Exception",
+        sub: "as ... so • the ... the • as far as • so ... that • except that • but that",
+        questions: [
+            { part: 1, ex: 1, type: "mc", q: "1. __________ more you study, __________ better your exam score will be.", opts: ["The ... the", "As ... as", "So ... that", "Either ... or"], a: "The ... the", exp: "The ... the" },
+            { part: 1, ex: 1, type: "mc", q: "2. __________ I know, the meeting has been postponed until tomorrow.", opts: ["Except that", "As far as", "So that", "Rather than"], a: "As far as", exp: "As far as" },
+            { part: 1, ex: 1, type: "mc", q: "3. The test was __________ difficult __________ almost nobody got full marks.", opts: ["as ... as", "the ... the", "so ... that", "as ... so"], a: "so ... that", exp: "so ... that" },
+            { part: 1, ex: 1, type: "mc", q: "4. __________ the branches spread outwards, __________ do the tree's roots grow deeper.", opts: ["So ... that", "Either ... or", "Not only ... but", "As ... so"], a: "As ... so", exp: "As ... so" },
+            { part: 1, ex: 2, type: "mc", q: "5. He would have bought the laptop, __________ he didn't have enough money.", opts: ["except that", "as far as", "as ... so", "the ... the"], a: "except that", exp: "except that" },
+            { part: 1, ex: 2, type: "mc", q: "6. __________ I am concerned, your explanation is completely clear.", opts: ["But that", "As far as", "So that", "Except that"], a: "As far as", exp: "As far as" },
+            { part: 1, ex: 2, type: "mc", q: "7. Nothing would prevent him from traveling __________ his passport had expired.", opts: ["as far as", "the ... the", "but that", "as ... so"], a: "but that", exp: "but that" },
+            { part: 1, ex: 2, type: "mc", q: "8. He was __________ exhausted after work __________ he fell asleep immediately.", opts: ["as ... so", "except ... that", "as ... as", "so ... that"], a: "so ... that", exp: "so ... that" },
+            { part: 2, ex: 3, type: "text", q: "9. The more you practice English, __________ easier it becomes.", a: "the", exp: "the" },
+            { part: 2, ex: 3, type: "text", q: "10. The weather was so cold __________ the fountain froze overnight.", a: "that", exp: "that" },
+            { part: 2, ex: 3, type: "text", q: "11. As far __________ the manager knows, the shipment has already arrived.", a: "as", exp: "as (as far as)" },
+            { part: 2, ex: 3, type: "text", q: "12. As parents guide their children, __________ do teachers inspire students.", a: "so", exp: "so (as ... so)" },
+            { part: 2, ex: 4, type: "text", q: "13. I really liked the presentation, except __________ it was slightly too long.", a: "that", exp: "that (except that)" },
+            { part: 2, ex: 4, type: "text", q: "14. As __________ as I can remember, the library closes at 6 PM.", a: "far", exp: "far" },
+            { part: 2, ex: 4, type: "text", q: "15. The music was __________ loud that the windows shook.", a: "so", exp: "so (so ... that)" },
+            { part: 2, ex: 4, type: "text", q: "16. She would have joined the hiking trip but __________ she had a sprained ankle.", a: "that", exp: "that (but that)" },
+            { part: 3, ex: 5, type: "mc", q: "17. Choose the correct sentence:", opts: ["The earlier you arrive, better seats you get.", "The earlier you arrive, the better seats you get."], a: "The earlier you arrive, the better seats you get.", exp: "the ... the" },
+            { part: 3, ex: 5, type: "mc", q: "18. Choose the correct sentence:", opts: ["He was so tired that he could barely keep his eyes open.", "He was so tired as he could barely keep his eyes open."], a: "He was so tired that he could barely keep his eyes open.", exp: "so ... that" },
+            { part: 3, ex: 5, type: "mc", q: "19. Choose the correct sentence:", opts: ["As far as I can tell, everything is going according to plan.", "So far that I can tell, everything is going according to plan."], a: "As far as I can tell, everything is going according to plan.", exp: "As far as" },
+            { part: 3, ex: 5, type: "mc", q: "20. Choose the correct sentence:", opts: ["As one year ends, the another begins.", "As one year ends, so another begins."], a: "As one year ends, so another begins.", exp: "As ... so" },
+            { part: 3, ex: 6, type: "mc", q: "21. Choose the correct sentence:", opts: ["The car is in great condition, except that it needs new tires.", "The car is in great condition, except so it needs new tires."], a: "The car is in great condition, except that it needs new tires.", exp: "except that" },
+            { part: 3, ex: 6, type: "mc", q: "22. Choose the correct sentence:", opts: ["Everyone agreed with the proposal as far one member.", "Everyone agreed with the proposal except for one member."], a: "Everyone agreed with the proposal except for one member.", exp: "except for" },
+            { part: 3, ex: 6, type: "mc", q: "23. Choose the correct sentence:", opts: ["He would have come, but that his train was canceled.", "He would have come, but as his train was canceled."], a: "He would have come, but that his train was canceled.", exp: "but that" },
+            { part: 3, ex: 6, type: "mc", q: "24. Choose the correct sentence:", opts: ["The more carefully you read, fewer mistakes you make.", "The more carefully you read, the fewer mistakes you make."], a: "The more carefully you read, the fewer mistakes you make.", exp: "the ... the" }
+        ]
+    },
+    7: {
+        title: "Section 7: Indirect Question & Respect",
+        sub: "whether • if • whether ... or • in that",
+        questions: [
+            { part: 1, ex: 1, type: "mc", q: "1. I was wondering __________ you could help me with this problem.", opts: ["whether", "in that", "so that", "as if"], a: "whether", exp: "whether" },
+            { part: 1, ex: 1, type: "mc", q: "2. This phone is unusual __________ it has no physical buttons.", opts: ["whether", "in that", "whether or", "unless"], a: "in that", exp: "in that" },
+            { part: 1, ex: 1, type: "mc", q: "3. Can you tell me __________ the bus has already left?", opts: ["in that", "so that", "if", "whereas"], a: "if", exp: "if" },
+            { part: 1, ex: 1, type: "mc", q: "4. We are very fortunate __________ we have such dedicated mentors.", opts: ["whether", "in that", "if", "either"], a: "in that", exp: "in that" },
+            { part: 1, ex: 2, type: "mc", q: "5. I don't know __________ he will accept the offer __________ decline it.", opts: ["whether ... or", "either ... and", "neither ... nor", "both ... or"], a: "whether ... or", exp: "whether ... or" },
+            { part: 1, ex: 2, type: "mc", q: "6. We must decide whether to proceed __________ wait for further instructions.", opts: ["nor", "or", "in that", "and"], a: "or", exp: "or (whether ... or)" },
+            { part: 1, ex: 2, type: "mc", q: "7. __________ you like it or not, the project is scheduled for Monday.", opts: ["If", "In that", "Whether", "Unless"], a: "Whether", exp: "Whether ... or not" },
+            { part: 1, ex: 2, type: "mc", q: "8. She couldn't tell __________ it was raining __________ just foggy outside.", opts: ["if ... and", "in that ... or", "neither ... or", "whether ... or"], a: "whether ... or", exp: "whether ... or" },
+            { part: 2, ex: 3, type: "text", q: "9. He asked me __________ I had ever traveled abroad. (whether / in that)", a: "whether", exp: "whether (or if)" },
+            { part: 2, ex: 3, type: "text", q: "10. Humans differ from machines __________ humans possess emotion. (in that / whether)", a: "in that", exp: "in that" },
+            { part: 2, ex: 3, type: "text", q: "11. Please check __________ the library is open on weekends. (if / in that)", a: "if", exp: "if (or whether)" },
+            { part: 2, ex: 3, type: "text", q: "12. This new strategy is effective __________ it saves both time and cost. (in that / if)", a: "in that", exp: "in that" },
+            { part: 2, ex: 4, type: "text", q: "13. I don't care whether they win __________ lose today.", a: "or", exp: "or (whether ... or)" },
+            { part: 2, ex: 4, type: "text", q: "14. The plan is limited in __________ it only covers urban regions.", a: "that", exp: "that (in that)" },
+            { part: 2, ex: 4, type: "text", q: "15. __________ or not we join the meeting depends on our schedule.", a: "whether", exp: "whether" },
+            { part: 2, ex: 4, type: "text", q: "16. The brothers resemble each other __________ that they both love music.", a: "in", exp: "in (in that)" },
+            { part: 3, ex: 5, type: "mc", q: "17. Choose the correct sentence:", opts: ["Do you know whether he passed the test?", "Do you know whether did he pass the test?"], a: "Do you know whether he passed the test?", exp: "Standard indirect word order" },
+            { part: 3, ex: 5, type: "mc", q: "18. Choose the correct sentence:", opts: ["She asked in that I could join the call tomorrow.", "She asked if I could join the call tomorrow."], a: "She asked if I could join the call tomorrow.", exp: "asked if" },
+            { part: 3, ex: 5, type: "mc", q: "19. Choose the correct sentence:", opts: ["It is uncertain whether the flight will be on schedule or delayed.", "It is uncertain whether the flight will be on schedule nor delayed."], a: "It is uncertain whether the flight will be on schedule or delayed.", exp: "whether ... or" },
+            { part: 3, ex: 5, type: "mc", q: "20. Choose the correct sentence:", opts: ["I am curious to know in that they accepted our proposal.", "I am curious to know whether they accepted our proposal."], a: "I am curious to know whether they accepted our proposal.", exp: "curious to know whether" },
+            { part: 3, ex: 6, type: "mc", q: "21. Choose the correct sentence:", opts: ["His argument is weak in that it relies on assumptions.", "His argument is weak whether it relies on assumptions."], a: "His argument is weak in that it relies on assumptions.", exp: "in that" },
+            { part: 3, ex: 6, type: "mc", q: "22. Choose the correct sentence:", opts: ["In that you believe it or not, the news is authentic.", "Whether you believe it or not, the news is authentic."], a: "Whether you believe it or not, the news is authentic.", exp: "Whether ... or not" },
+            { part: 3, ex: 6, type: "mc", q: "23. Choose the correct sentence:", opts: ["The system is advantageous in that it reduces processing time.", "The system is advantageous whether or it reduces processing time."], a: "The system is advantageous in that it reduces processing time.", exp: "in that" },
+            { part: 3, ex: 6, type: "mc", q: "24. Choose the correct sentence:", opts: ["They inquired in that we had reserved our tickets in advance.", "They inquired whether we had reserved our tickets in advance."], a: "They inquired whether we had reserved our tickets in advance.", exp: "inquired whether" }
+        ]
+    }
+};
+
+let currentSectionId = null;
+
+function openSection(id) {
+    currentSectionId = id;
+    const sec = quizData[id];
+    document.getElementById('menu-view').style.display = 'none';
+    document.getElementById('quiz-view').style.display = 'block';
+    document.getElementById('active-title').textContent = sec.title;
+    document.getElementById('active-sub').textContent = sec.sub;
+    document.getElementById('score-banner').style.display = 'none';
+
+    renderQuiz(sec.questions);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function backToMenu() {
+    document.getElementById('quiz-view').style.display = 'none';
+    document.getElementById('menu-view').style.display = 'block';
+    currentSectionId = null;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderQuiz(questions) {
+    const area = document.getElementById('quiz-content-area');
+    area.innerHTML = '';
+
+    let currentPart = 0;
+    let currentEx = 0;
+    let currentCard = null;
+
+    const partTitles = {
+        1: { en: "Part 1: Choose the Correct Answer", ar: "اختر الإجابة الصحيحة" },
+        2: { en: "Part 2: Complete with the Missing Word", ar: "أكمل الكلمة المفقودة" },
+        3: { en: "Part 3: Which Sentence is Correct?", ar: "أي جملة صحيحة؟" }
+    };
+
+    questions.forEach((q, idx) => {
+        if (q.part !== currentPart) {
+            currentPart = q.part;
+            const pt = document.createElement('div');
+            pt.className = 'part-title';
+            pt.innerHTML = `<span>${partTitles[currentPart].en}</span><span dir="rtl">${partTitles[currentPart].ar}</span>`;
+            area.appendChild(pt);
+        }
+
+        if (q.ex !== currentEx) {
+            currentEx = q.ex;
+            currentCard = document.createElement('div');
+            currentCard.className = 'ex-card';
+            currentCard.innerHTML = `<div class="ex-header">Exercise ${currentEx}</div>`;
+            area.appendChild(currentCard);
+        }
+
+        const qBlock = document.createElement('div');
+        qBlock.className = 'q-block';
+        qBlock.setAttribute('data-idx', idx);
+        qBlock.setAttribute('data-type', q.type);
+        qBlock.setAttribute('data-ans', q.a);
+        qBlock.setAttribute('data-exp', q.exp);
+
+        let bodyHtml = `<div class="q-text">${q.q}</div>`;
+        if (q.type === 'mc') {
+            bodyHtml += '<div class="options">';
+            q.opts.forEach(opt => {
+                bodyHtml += `<label class="opt-label"><input type="radio" name="q_${idx}" value="${opt}"> ${opt}</label>`;
+            });
+            bodyHtml += '</div>';
+        } else if (q.type === 'text') {
+            bodyHtml += `<input type="text" class="text-input" placeholder="Type answer here...">`;
+        }
+        bodyHtml += '<div class="feedback"></div>';
+
+        qBlock.innerHTML = bodyHtml;
+        currentCard.appendChild(qBlock);
+    });
+}
+
+function checkCurrentQuiz() {
+    const blocks = document.querySelectorAll('#quiz-content-area .q-block');
+    let score = 0;
+    const total = blocks.length;
+
+    blocks.forEach(block => {
+        const type = block.getAttribute('data-type');
+        const correctAns = block.getAttribute('data-ans').trim().toLowerCase();
+        const exp = block.getAttribute('data-exp');
+        const fb = block.querySelector('.feedback');
+        let isCorrect = false;
+
+        if (type === 'mc') {
+            const checked = block.querySelector('input[type="radio"]:checked');
+            if (checked && checked.value.trim().toLowerCase() === correctAns) {
+                isCorrect = true;
+            }
+        } else if (type === 'text') {
+            const input = block.querySelector('.text-input');
+            const val = input.value.trim().toLowerCase();
+            // check single word or alternative forms like 'although|though'
+            if (val === correctAns || (correctAns === 'nor' && val === 'nor') || (correctAns === 'and' && val === 'and')) {
+                isCorrect = true;
+            } else if (correctAns.includes('|')) {
+                const parts = correctAns.split('|');
+                if (parts.includes(val)) isCorrect = true;
+            }
+        }
+
+        if (isCorrect) {
+            score++;
+            fb.className = 'feedback correct';
+            fb.textContent = '✅ Correct: ' + exp;
+        } else {
+            fb.className = 'feedback wrong';
+            fb.textContent = '❌ Correct: ' + exp;
+        }
+    });
+
+    const banner = document.getElementById('score-banner');
+    const scoreText = document.getElementById('score-text');
+    const scoreMsg = document.getElementById('score-msg');
+    banner.style.display = 'block';
+    scoreText.textContent = `Your Score: ${score} / ${total} (${Math.round((score/total)*100)}%)`;
+    if (score === total) {
+        scoreMsg.textContent = '🎉 Perfect Score! Excellent work! ممتاز جداً';
+    } else if (score >= 18) {
+        scoreMsg.textContent = '👏 Great job! You know this section very well!';
+    } else {
+        scoreMsg.textContent = '💪 Review the explanations above and try again!';
+    }
+    banner.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

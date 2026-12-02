@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Modal Verbs Quiz | اختبار الأفعال الناقصة</title>
+    <style>
+        :root {
+            --navy: #1E3A8A;
+            --teal: #0D9488;
+            --bg: #F8FAFC;
+            --card: #FFFFFF;
+            --border: #CBD5E1;
+            --correct: #16A34A;
+            --correct-bg: #DCFCE7;
+            --wrong: #DC2626;
+            --wrong-bg: #FEE2E2;
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg); margin: 0; padding: 20px 12px; color: #1E293B; }
+        .container { max-width: 720px; margin: 0 auto; }
+        .header {
+            background: linear-gradient(135deg, var(--navy), var(--teal));
+            color: white;
+            padding: 24px 20px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .header h1 { margin: 0 0 8px 0; font-size: 24px; }
+        .header p { margin: 0; opacity: 0.9; font-size: 15px; }
+        .part-title {
+            background: #EFF6FF;
+            border-left: 5px solid var(--navy);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            color: var(--navy);
+            margin: 28px 0 16px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .ex-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .ex-header {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--teal);
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #F1F5F9;
+        }
+        .q-block { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px dashed #E2E8F0; }
+        .q-block:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+        .q-text { font-weight: 600; margin-bottom: 10px; line-height: 1.5; font-size: 15.5px; }
+        .options { display: grid; gap: 8px; }
+        .opt-label {
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-size: 15px;
+        }
+        .opt-label:hover { background: #F1F5F9; border-color: #94A3B8; }
+        .opt-label input { margin-right: 12px; transform: scale(1.15); accent-color: var(--navy); }
+        .text-input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .text-input:focus { border-color: var(--navy); }
+        .feedback {
+            display: none;
+            margin-top: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .feedback.correct { display: block; background: var(--correct-bg); color: var(--correct); }
+        .feedback.wrong { display: block; background: var(--wrong-bg); color: var(--wrong); }
+        .btn-submit {
+            width: 100%;
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 17px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(30, 58, 138, 0.25);
+            transition: background 0.2s;
+            margin-top: 10px;
+        }
+        .btn-submit:hover { background: #1e40af; }
+        #score-banner {
+            display: none;
+            margin-top: 24px;
+            padding: 20px;
+            border-radius: 14px;
+            text-align: center;
+            background: #1E293B;
+            color: white;
+        }
+        #score-banner h2 { margin: 0 0 8px 0; color: #FBBF24; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>English Modal Verbs Quiz | اختبار الأفعال الناقصة</h1>
+        <p>Can • Could • Should • Must • May • Might • Will • Would</p>
+    </div>
+
+    <form id="quizForm">
+        <!-- PART 1 -->
+        <div class="part-title">
+            <span>Part 1: Choose the Correct Answer</span>
+            <span dir="rtl">اختر الإجابة الصحيحة</span>
+        </div>
+
+        <div class="ex-card" id="ex1">
+            <div class="ex-header">Exercise 1: Can, Could, Should & Must</div>
+            <div class="q-block" data-type="mc" data-ans="a" data-exp="Correct: a) can (Present ability - swimming)">
+                <div class="q-text">1. My brother is a great swimmer; he __________ swim across the pool in seconds.</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q1" value="a"> a) can</label>
+                    <label class="opt-label"><input type="radio" name="q1" value="b"> b) must</label>
+                    <label class="opt-label"><input type="radio" name="q1" value="c"> c) would</label>
+                    <label class="opt-label"><input type="radio" name="q1" value="d"> d) might</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="c" data-exp="Correct: c) should (Advice or recommendation for a headache)">
+                <div class="q-text">2. You look very tired and have a headache. You __________ take some rest.</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q2" value="a"> a) could</label>
+                    <label class="opt-label"><input type="radio" name="q2" value="b"> b) may</label>
+                    <label class="opt-label"><input type="radio" name="q2" value="c"> c) should</label>
+                    <label class="opt-label"><input type="radio" name="q2" value="d"> d) will</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="b" data-exp="Correct: b) must (Strong obligation / safety rule)">
+                <div class="q-text">3. All drivers __________ wear a seatbelt while driving on the highway.</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q3" value="a"> a) might</label>
+                    <label class="opt-label"><input type="radio" name="q3" value="b"> b) must</label>
+                    <label class="opt-label"><input type="radio" name="q3" value="c"> c) could</label>
+                    <label class="opt-label"><input type="radio" name="q3" value="d"> d) would</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="d" data-exp="Correct: d) Could (Past ability when she was five years old)">
+                <div class="q-text">4. When Sarah was only five years old, she __________ read English stories fluently.</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q4" value="a"> a) can</label>
+                    <label class="opt-label"><input type="radio" name="q4" value="b"> b) may</label>
+                    <label class="opt-label"><input type="radio" name="q4" value="c"> c) must</label>
+                    <label class="opt-label"><input type="radio" name="q4" value="d"> d) could</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <div class="ex-card" id="ex2">
+            <div class="ex-header">Exercise 2: May, Might, Will & Would</div>
+            <div class="q-block" data-type="mc" data-ans="b" data-exp="Correct: b) May (Formal polite permission to enter a room)">
+                <div class="q-text">1. Excuse me, Professor. __________ I come in and ask a quick question?</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q5" value="a"> a) Must</label>
+                    <label class="opt-label"><input type="radio" name="q5" value="b"> b) May</label>
+                    <label class="opt-label"><input type="radio" name="q5" value="c"> c) Should</label>
+                    <label class="opt-label"><input type="radio" name="q5" value="d"> d) Will</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="c" data-exp="Correct: c) might (Uncertain / weak possibility - 'I'm not sure')">
+                <div class="q-text">2. Take an umbrella with you. I'm not sure, but it __________ rain later tonight.</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q6" value="a"> a) must</label>
+                    <label class="opt-label"><input type="radio" name="q6" value="b"> b) can</label>
+                    <label class="opt-label"><input type="radio" name="q6" value="c"> c) might</label>
+                    <label class="opt-label"><input type="radio" name="q6" value="d"> d) should</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="d" data-exp="Correct: d) Would (Polite offer - 'Would you like...') ">
+                <div class="q-text">3. __________ you like a cup of hot tea or coffee while you wait?</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q7" value="a"> a) Must</label>
+                    <label class="opt-label"><input type="radio" name="q7" value="b"> b) Should</label>
+                    <label class="opt-label"><input type="radio" name="q7" value="c"> c) Might</label>
+                    <label class="opt-label"><input type="radio" name="q7" value="d"> d) Would</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="a" data-exp="Correct: a) will (Promise / future certainty)">
+                <div class="q-text">4. Don't worry about the luggage; I __________ call you as soon as I arrive at the airport.</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q8" value="a"> a) will</label>
+                    <label class="opt-label"><input type="radio" name="q8" value="b"> b) might</label>
+                    <label class="opt-label"><input type="radio" name="q8" value="c"> c) could</label>
+                    <label class="opt-label"><input type="radio" name="q8" value="d"> d) may</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- PART 2 -->
+        <div class="part-title">
+            <span>Part 2: Complete with the Suitable Modal Verb</span>
+            <span dir="rtl">أكمل بالفعل الناقص المناسب</span>
+        </div>
+
+        <div class="ex-card" id="ex3">
+            <div class="ex-header">Exercise 3: Ability, Advice & Prohibition</div>
+            <div class="q-block" data-type="text" data-ans="mustn't|must not" data-exp="Correct answer: mustn't / must not (Prohibition / dangerous high-voltage wire)">
+                <div class="q-text">1. Danger! High voltage! You __________ (not / touch) those electrical wires.</div>
+                <input type="text" class="text-input" placeholder="Type the correct modal verb...">
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="text" data-ans="should" data-exp="Correct answer: should (Friendly advice to study every day)">
+                <div class="q-text">2. If you want to pass the B1 exam, you __________ (advice) practice speaking every day.</div>
+                <input type="text" class="text-input" placeholder="Type the correct modal verb...">
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="text" data-ans="can" data-exp="Correct answer: can (Present ability - speaking three languages)">
+                <div class="q-text">3. Ahmed is very smart; he __________ (ability) speak Arabic, English, and German.</div>
+                <input type="text" class="text-input" placeholder="Type the correct modal verb...">
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="text" data-ans="don't have to|do not have to" data-exp="Correct answer: don't have to (Not necessary because tomorrow is a holiday)">
+                <div class="q-text">4. Tomorrow is a national holiday, so we __________ (not necessary) wake up early for work.</div>
+                <input type="text" class="text-input" placeholder="Type the correct modal verb...">
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <div class="ex-card" id="ex4">
+            <div class="ex-header">Exercise 4: Requests, Possibility & Future</div>
+            <div class="q-block" data-type="text" data-ans="could|can|would" data-exp="Correct answer: Could / Would (Polite request to open the window)">
+                <div class="q-text">1. It's very hot in here. __________ (polite request) you please open the window?</div>
+                <input type="text" class="text-input" placeholder="Type the correct modal verb...">
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="text" data-ans="might|may" data-exp="Correct answer: might / may (Possibility - 'maybe')">
+                <div class="q-text">2. She hasn't decided yet; she __________ (possibility) visit her grandmother this weekend.</div>
+                <input type="text" class="text-input" placeholder="Type the correct modal verb...">
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="text" data-ans="would|'d" data-exp="Correct answer: would (Polite preference - 'I would like...')">
+                <div class="q-text">3. Excuse me, waiter. I __________ (polite offer/preference) like a glass of cold water, please.</div>
+                <input type="text" class="text-input" placeholder="Type the correct modal verb...">
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="text" data-ans="will|'ll" data-exp="Correct answer: will (Spontaneous decision to help)">
+                <div class="q-text">4. The phone is ringing! Don't get up, I __________ (quick decision) answer it.</div>
+                <input type="text" class="text-input" placeholder="Type the correct modal verb...">
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- PART 3 -->
+        <div class="part-title">
+            <span>Part 3: Which Sentence is Correct?</span>
+            <span dir="rtl">أي جملة صحيحة؟</span>
+        </div>
+
+        <div class="ex-card" id="ex5">
+            <div class="ex-header">Exercise 5</div>
+            <div class="q-block" data-type="mc" data-ans="b" data-exp="Correct: b) She can speak English very well. (Never use 'to' after 'can')">
+                <div class="q-text">1. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q17" value="a"> a) She can to speak English very well.</label>
+                    <label class="opt-label"><input type="radio" name="q17" value="b"> b) She can speak English very well.</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="a" data-exp="Correct: a) He must finish his homework tonight. (Never add '-s' to modal verbs for He/She/It)">
+                <div class="q-text">2. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q18" value="a"> a) He must finish his homework tonight.</label>
+                    <label class="opt-label"><input type="radio" name="q18" value="b"> b) He musts finish his homework tonight.</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="b" data-exp="Correct: b) Can you drive a car? (Do not use 'Do/Does/Did' to form questions with modal verbs)">
+                <div class="q-text">3. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q19" value="a"> a) Do you can drive a car?</label>
+                    <label class="opt-label"><input type="radio" name="q19" value="b"> b) Can you drive a car?</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="a" data-exp="Correct: a) You shouldn't eat too much fast food. (Use base verb 'eat', not 'eating')">
+                <div class="q-text">4. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q20" value="a"> a) You shouldn't eat too much fast food.</label>
+                    <label class="opt-label"><input type="radio" name="q20" value="b"> b) You shouldn't eating too much fast food.</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <div class="ex-card" id="ex6">
+            <div class="ex-header">Exercise 6</div>
+            <div class="q-block" data-type="mc" data-ans="b" data-exp="Correct: b) It might snow tomorrow morning. (Use base verb 'snow' without '-s')">
+                <div class="q-text">1. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q21" value="a"> a) It might snows tomorrow morning.</label>
+                    <label class="opt-label"><input type="radio" name="q21" value="b"> b) It might snow tomorrow morning.</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="a" data-exp="Correct: a) Could you pass me the salt, please? (Always use base verb 'pass' after 'Could')">
+                <div class="q-text">2. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q22" value="a"> a) Could you pass me the salt, please?</label>
+                    <label class="opt-label"><input type="radio" name="q22" value="b"> b) Could you passed me the salt, please?</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="b" data-exp="Correct: b) You mustn't park your car here; it's forbidden. ('Mustn't' = prohibited)">
+                <div class="q-text">3. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q23" value="a"> a) You don't have to park your car here; it's forbidden.</label>
+                    <label class="opt-label"><input type="radio" name="q23" value="b"> b) You mustn't park your car here; it's forbidden.</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="a" data-exp="Correct: a) Would you like to join us for dinner? ('Would you like + to + verb' is the correct polite form)">
+                <div class="q-text">4. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q24" value="a"> a) Would you like to join us for dinner?</label>
+                    <label class="opt-label"><input type="radio" name="q24" value="b"> b) Would you liking join us for dinner?</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <button type="button" class="btn-submit" onclick="checkQuiz()">Check My Answers / تصحيح الإجابات</button>
+    </form>
+
+    <div id="score-banner">
+        <h2 id="score-text">Your Score: 0 / 24</h2>
+        <p id="score-msg"></p>
+    </div>
+</div>
+
+<script>
+function checkQuiz() {
+    const blocks = document.querySelectorAll('.q-block');
+    let score = 0;
+    const total = blocks.length;
+
+    blocks.forEach(block => {
+        const type = block.getAttribute('data-type');
+        const ans = block.getAttribute('data-ans');
+        const exp = block.getAttribute('data-exp');
+        const fb = block.querySelector('.feedback');
+        let isCorrect = false;
+
+        if (type === 'mc') {
+            const checked = block.querySelector('input[type="radio"]:checked');
+            if (checked && checked.value === ans) {
+                isCorrect = true;
+            }
+        } else if (type === 'text') {
+            const input = block.querySelector('.text-input');
+            const userVal = input.value.trim().toLowerCase().replace(/\s+/g, ' ');
+            const validAnswers = ans.split('|').map(a => a.toLowerCase());
+            if (validAnswers.includes(userVal)) {
+                isCorrect = true;
+            }
+        }
+
+        if (isCorrect) {
+            score++;
+            fb.className = 'feedback correct';
+            fb.textContent = '✅ ' + exp;
+        } else {
+            fb.className = 'feedback wrong';
+            fb.textContent = '❌ ' + exp;
+        }
+    });
+
+    const banner = document.getElementById('score-banner');
+    const scoreText = document.getElementById('score-text');
+    const scoreMsg = document.getElementById('score-msg');
+    banner.style.display = 'block';
+    scoreText.textContent = `Your Score: ${score} / ${total} (${Math.round((score/total)*100)}%)`;
+    if (score === total) {
+        scoreMsg.textContent = '🎉 Perfect Score! Amazing job! ممتاز جداً';
+    } else if (score >= 18) {
+        scoreMsg.textContent = '👏 Great job! You know modal verbs well.';
+    } else {
+        scoreMsg.textContent = '💪 Keep practicing! Review the corrections above.';
+    }
+    banner.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

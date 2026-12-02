@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Relative Pronouns Quiz</title>
+    <style>
+        :root {
+            --navy: #1E3A8A;
+            --teal: #0D9488;
+            --bg: #F8FAFC;
+            --card: #FFFFFF;
+            --border: #CBD5E1;
+            --correct: #16A34A;
+            --correct-bg: #DCFCE7;
+            --wrong: #DC2626;
+            --wrong-bg: #FEE2E2;
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg); margin: 0; padding: 20px 12px; color: #1E293B; }
+        .container { max-width: 720px; margin: 0 auto; }
+        .header {
+            background: linear-gradient(135deg, var(--navy), var(--teal));
+            color: white;
+            padding: 24px 20px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .header h1 { margin: 0 0 8px 0; font-size: 24px; }
+        .header p { margin: 0; opacity: 0.9; font-size: 15px; }
+        .part-title {
+            background: #EFF6FF;
+            border-left: 5px solid var(--navy);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            color: var(--navy);
+            margin: 28px 0 16px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .ex-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .ex-header {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--teal);
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #F1F5F9;
+        }
+        .q-block { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px dashed #E2E8F0; }
+        .q-block:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+        .q-text { font-weight: 600; margin-bottom: 10px; line-height: 1.5; font-size: 15.5px; }
+        .options { display: grid; gap: 8px; }
+        .opt-label {
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-size: 15px;
+        }
+        .opt-label:hover { background: #F1F5F9; border-color: #94A3B8; }
+        .opt-label input { margin-right: 12px; transform: scale(1.15); accent-color: var(--navy); }
+        .text-input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .text-input:focus { border-color: var(--navy); }
+        .feedback {
+            display: none;
+            margin-top: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .feedback.correct { display: block; background: var(--correct-bg); color: var(--correct); }
+        .feedback.wrong { display: block; background: var(--wrong-bg); color: var(--wrong); }
+        .btn-submit {
+            width: 100%;
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 17px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(30, 58, 138, 0.25);
+            transition: background 0.2s;
+            margin-top: 10px;
+        }
+        .btn-submit:hover { background: #1e40af; }
+        #score-banner {
+            display: none;
+            margin-top: 24px;
+            padding: 20px;
+            border-radius: 14px;
+            text-align: center;
+            background: #1E293B;
+            color: white;
+        }
+        #score-banner h2 { margin: 0 0 8px 0; color: #FBBF24; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Relative Pronouns Quiz | ضمائر الوصل</h1>
+        <p>Who (للأشخاص) • Which (للأشياء) • Where (للأماكن) • Whose (للملكية)</p>
+    </div>
+
+    <form id="quizForm">
+        <!-- PART 1 -->
+        <div class="part-title">
+            <span>Part 1: Choose the Correct Answer</span>
+            <span dir="rtl">اختر الإجابة الصحيحة</span>
+        </div>
+
+        <div class="ex-card" id="ex1">
+            <div class="ex-header">Exercise 1</div>
+            <div class="q-block" data-type="mc" data-ans="a" data-exp="Correct: a) who (Used for people - 'the boy')">
+                <div class="q-text">1. The boy __________ called you is my brother.</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q1" value="a"> a) who</label>
+                    <label class="opt-label"><input type="radio" name="q1" value="b"> b) which</label>
+                    <label class="opt-label"><input type="radio" name="q1" value="c"> c) where</label>
+                    <label class="opt-label"><input type="radio" name="q1" value="d"> d) whose</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="b" data-exp="Correct: b) which (Used for things - 'the car')">
+                <div class="q-text">2. The car __________ broke down is in the garage.</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q2" value="a"> a) who</label>
+                    <label class="opt-label"><input type="radio" name="q2" value="b"> b) which</label>
+                    <label class="opt-label"><input type="radio" name="q2" value="c"> c) where</label>
+                    <label class="opt-label"><input type="radio" name="q2" value="d"> d) whose</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="c" data-exp="Correct: c) where (Used for places - 'the city')">
+                <div class="q-text">3. This is the city __________ I live.</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q3" value="a"> a) who</label>
+                    <label class="opt-label"><input type="radio" name="q3" value="b"> b) which</label>
+                    <label class="opt-label"><input type="radio" name="q3" value="c"> c) where</label>
+                    <label class="opt-label"><input type="radio" name="q3" value="d"> d) whose</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="d" data-exp="Correct: d) whose (Used for possession - 'whose car')">
+                <div class="q-text">4. The man __________ car is red is our neighbor.</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q4" value="a"> a) who</label>
+                    <label class="opt-label"><input type="radio" name="q4" value="b"> b) which</label>
+                    <label class="opt-label"><input type="radio" name="q4" value="c"> c) where</label>
+                    <label class="opt-label"><input type="radio" name="q4" value="d"> d) whose</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <div class="ex-card" id="ex2">
+            <div class="ex-header">Exercise 2</div>
+            <div class="q-block" data-type="mc" data-ans="a" data-exp="Correct: a) who (Used for people - 'the doctor')">
+                <div class="q-text">1. I thanked the doctor __________ helped my mother.</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q5" value="a"> a) who</label>
+                    <label class="opt-label"><input type="radio" name="q5" value="b"> b) which</label>
+                    <label class="opt-label"><input type="radio" name="q5" value="c"> c) where</label>
+                    <label class="opt-label"><input type="radio" name="q5" value="d"> d) whose</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="b" data-exp="Correct: b) which (Used for things - 'the laptop')">
+                <div class="q-text">2. Where is the laptop __________ was on the table?</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q6" value="a"> a) who</label>
+                    <label class="opt-label"><input type="radio" name="q6" value="b"> b) which</label>
+                    <label class="opt-label"><input type="radio" name="q6" value="c"> c) where</label>
+                    <label class="opt-label"><input type="radio" name="q6" value="d"> d) whose</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="c" data-exp="Correct: c) where (Used for places - 'the restaurant')">
+                <div class="q-text">3. That is the restaurant __________ we eat pizza.</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q7" value="a"> a) who</label>
+                    <label class="opt-label"><input type="radio" name="q7" value="b"> b) which</label>
+                    <label class="opt-label"><input type="radio" name="q7" value="c"> c) where</label>
+                    <label class="opt-label"><input type="radio" name="q7" value="d"> d) whose</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="d" data-exp="Correct: d) whose (Used for possession - 'whose phone')">
+                <div class="q-text">4. She is the student __________ phone rang in class.</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q8" value="a"> a) who</label>
+                    <label class="opt-label"><input type="radio" name="q8" value="b"> b) which</label>
+                    <label class="opt-label"><input type="radio" name="q8" value="c"> c) where</label>
+                    <label class="opt-label"><input type="radio" name="q8" value="d"> d) whose</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- PART 2 -->
+        <div class="part-title">
+            <span>Part 2: Complete with (who / which / where / whose)</span>
+            <span dir="rtl">أكمل بضمير الوصل الصحيح</span>
+        </div>
+
+        <div class="ex-card" id="ex3">
+            <div class="ex-header">Exercise 3</div>
+            <div class="q-block" data-type="text" data-ans="who" data-exp="Correct answer: who (person)">
+                <div class="q-text">1. The woman __________ lives next door is a teacher. (who / which)</div>
+                <input type="text" class="text-input" placeholder="Type who, which, where, or whose...">
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="text" data-ans="which" data-exp="Correct answer: which (thing)">
+                <div class="q-text">2. I lost the key __________ opens the front door. (who / which)</div>
+                <input type="text" class="text-input" placeholder="Type who, which, where, or whose...">
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="text" data-ans="where" data-exp="Correct answer: where (place)">
+                <div class="q-text">3. This is the school __________ I studied English. (where / whose)</div>
+                <input type="text" class="text-input" placeholder="Type who, which, where, or whose...">
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="text" data-ans="whose" data-exp="Correct answer: whose (possession)">
+                <div class="q-text">4. I met a girl __________ brother is a famous player. (where / whose)</div>
+                <input type="text" class="text-input" placeholder="Type who, which, where, or whose...">
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <div class="ex-card" id="ex4">
+            <div class="ex-header">Exercise 4</div>
+            <div class="q-block" data-type="text" data-ans="which" data-exp="Correct answer: which (thing)">
+                <div class="q-text">1. The book __________ you gave me is very interesting. (who / which)</div>
+                <input type="text" class="text-input" placeholder="Type who, which, where, or whose...">
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="text" data-ans="who" data-exp="Correct answer: who (person)">
+                <div class="q-text">2. Do you know the man __________ is talking to Ali? (who / which)</div>
+                <input type="text" class="text-input" placeholder="Type who, which, where, or whose...">
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="text" data-ans="whose" data-exp="Correct answer: whose (possession)">
+                <div class="q-text">3. That is the boy __________ bike was stolen yesterday. (where / whose)</div>
+                <input type="text" class="text-input" placeholder="Type who, which, where, or whose...">
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="text" data-ans="where" data-exp="Correct answer: where (place)">
+                <div class="q-text">4. We visited the hotel __________ my friend works. (where / whose)</div>
+                <input type="text" class="text-input" placeholder="Type who, which, where, or whose...">
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- PART 3 -->
+        <div class="part-title">
+            <span>Part 3: Which Sentence is Correct?</span>
+            <span dir="rtl">أي جملة صحيحة؟</span>
+        </div>
+
+        <div class="ex-card" id="ex5">
+            <div class="ex-header">Exercise 5</div>
+            <div class="q-block" data-type="mc" data-ans="b" data-exp="Correct: b) The girl who works here is very polite. ('who' for people)">
+                <div class="q-text">1. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q17" value="a"> a) The girl which works here is very polite.</label>
+                    <label class="opt-label"><input type="radio" name="q17" value="b"> b) The girl who works here is very polite.</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="a" data-exp="Correct: a) This is the phone which I bought yesterday. ('which' for things)">
+                <div class="q-text">2. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q18" value="a"> a) This is the phone which I bought yesterday.</label>
+                    <label class="opt-label"><input type="radio" name="q18" value="b"> b) This is the phone who I bought yesterday.</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="b" data-exp="Correct: b) That is the park where we play football. ('where' for places)">
+                <div class="q-text">3. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q19" value="a"> a) That is the park whose we play football.</label>
+                    <label class="opt-label"><input type="radio" name="q19" value="b"> b) That is the park where we play football.</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="a" data-exp="Correct: a) He is the man whose house is near the beach. ('whose' for possession)">
+                <div class="q-text">4. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q20" value="a"> a) He is the man whose house is near the beach.</label>
+                    <label class="opt-label"><input type="radio" name="q20" value="b"> b) He is the man where house is near the beach.</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <div class="ex-card" id="ex6">
+            <div class="ex-header">Exercise 6</div>
+            <div class="q-block" data-type="mc" data-ans="a" data-exp="Correct: a) The dog which barked all night belongs to our neighbor. ('which' for animals/things)">
+                <div class="q-text">1. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q21" value="a"> a) The dog which barked all night belongs to our neighbor.</label>
+                    <label class="opt-label"><input type="radio" name="q21" value="b"> b) The dog who barked all night belongs to our neighbor.</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="b" data-exp="Correct: b) I know the chef who cooked this meal. ('who' for people)">
+                <div class="q-text">2. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q22" value="a"> a) I know the chef which cooked this meal.</label>
+                    <label class="opt-label"><input type="radio" name="q22" value="b"> b) I know the chef who cooked this meal.</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="a" data-exp="Correct: a) She is the woman whose daughter won the prize. ('whose' for possession)">
+                <div class="q-text">3. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q23" value="a"> a) She is the woman whose daughter won the prize.</label>
+                    <label class="opt-label"><input type="radio" name="q23" value="b"> b) She is the woman who daughter won the prize.</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="b" data-exp="Correct: b) This is the office where my father works. ('where' for places)">
+                <div class="q-text">4. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q24" value="a"> a) This is the office which my father works.</label>
+                    <label class="opt-label"><input type="radio" name="q24" value="b"> b) This is the office where my father works.</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <button type="button" class="btn-submit" onclick="checkQuiz()">Check My Answers / تصحيح الإجابات</button>
+    </form>
+
+    <div id="score-banner">
+        <h2 id="score-text">Your Score: 0 / 24</h2>
+        <p id="score-msg"></p>
+    </div>
+</div>
+
+<script>
+function checkQuiz() {
+    const blocks = document.querySelectorAll('.q-block');
+    let score = 0;
+    const total = blocks.length;
+
+    blocks.forEach(block => {
+        const type = block.getAttribute('data-type');
+        const ans = block.getAttribute('data-ans');
+        const exp = block.getAttribute('data-exp');
+        const fb = block.querySelector('.feedback');
+        let isCorrect = false;
+
+        if (type === 'mc') {
+            const checked = block.querySelector('input[type="radio"]:checked');
+            if (checked && checked.value === ans) {
+                isCorrect = true;
+            }
+        } else if (type === 'text') {
+            const input = block.querySelector('.text-input');
+            const userVal = input.value.trim().toLowerCase().replace(/\s+/g, ' ');
+            const validAnswers = ans.split('|').map(a => a.toLowerCase());
+            if (validAnswers.includes(userVal)) {
+                isCorrect = true;
+            }
+        }
+
+        if (isCorrect) {
+            score++;
+            fb.className = 'feedback correct';
+            fb.textContent = '✅ ' + exp;
+        } else {
+            fb.className = 'feedback wrong';
+            fb.textContent = '❌ ' + exp;
+        }
+    });
+
+    const banner = document.getElementById('score-banner');
+    const scoreText = document.getElementById('score-text');
+    const scoreMsg = document.getElementById('score-msg');
+    banner.style.display = 'block';
+    scoreText.textContent = `Your Score: ${score} / ${total} (${Math.round((score/total)*100)}%)`;
+    if (score === total) {
+        scoreMsg.textContent = '🎉 Perfect Score! Amazing job! ممتاز جداً';
+    } else if (score >= 18) {
+        scoreMsg.textContent = '👏 Great job! You know the Relative Pronouns well.';
+    } else {
+        scoreMsg.textContent = '💪 Keep practicing! Review the corrections above.';
+    }
+    banner.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Present Tenses Quiz</title>
+    <style>
+        :root {
+            --navy: #1E3A8A;
+            --teal: #0D9488;
+            --bg: #F8FAFC;
+            --card: #FFFFFF;
+            --border: #CBD5E1;
+            --correct: #16A34A;
+            --correct-bg: #DCFCE7;
+            --wrong: #DC2626;
+            --wrong-bg: #FEE2E2;
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg); margin: 0; padding: 20px 12px; color: #1E293B; }
+        .container { max-width: 720px; margin: 0 auto; }
+        .header {
+            background: linear-gradient(135deg, var(--navy), var(--teal));
+            color: white;
+            padding: 24px 20px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .header h1 { margin: 0 0 8px 0; font-size: 24px; }
+        .header p { margin: 0; opacity: 0.9; font-size: 15px; }
+        .part-title {
+            background: #EFF6FF;
+            border-left: 5px solid var(--navy);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            color: var(--navy);
+            margin: 28px 0 16px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .ex-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .ex-header {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--teal);
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #F1F5F9;
+        }
+        .q-block { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px dashed #E2E8F0; }
+        .q-block:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+        .q-text { font-weight: 600; margin-bottom: 10px; line-height: 1.5; font-size: 15.5px; }
+        .options { display: grid; gap: 8px; }
+        .opt-label {
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-size: 15px;
+        }
+        .opt-label:hover { background: #F1F5F9; border-color: #94A3B8; }
+        .opt-label input { margin-right: 12px; transform: scale(1.15); accent-color: var(--navy); }
+        .text-input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .text-input:focus { border-color: var(--navy); }
+        .feedback {
+            display: none;
+            margin-top: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .feedback.correct { display: block; background: var(--correct-bg); color: var(--correct); }
+        .feedback.wrong { display: block; background: var(--wrong-bg); color: var(--wrong); }
+        .btn-submit {
+            width: 100%;
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 17px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(30, 58, 138, 0.25);
+            transition: background 0.2s;
+            margin-top: 10px;
+        }
+        .btn-submit:hover { background: #1e40af; }
+        #score-banner {
+            display: none;
+            margin-top: 24px;
+            padding: 20px;
+            border-radius: 14px;
+            text-align: center;
+            background: #1E293B;
+            color: white;
+        }
+        #score-banner h2 { margin: 0 0 8px 0; color: #FBBF24; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>English Present Tenses Quiz</h1>
+        <p>Present Simple • Present Continuous • Present Perfect • Present Perfect Continuous</p>
+    </div>
+
+    <form id="quizForm">
+        <!-- PART 1 -->
+        <div class="part-title">
+            <span>Part 1: Choose the Correct Answer</span>
+            <span dir="rtl">اختر الإجابة الصحيحة</span>
+        </div>
+
+        <div class="ex-card" id="ex1">
+            <div class="ex-header">Exercise 1</div>
+            <div class="q-block" data-type="mc" data-ans="a" data-exp="Correct: a) drinks (Daily routine)">
+                <div class="q-text">1. Every morning, he __________ a cup of coffee before going to work.</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q1" value="a"> a) drinks</label>
+                    <label class="opt-label"><input type="radio" name="q1" value="b"> b) is drinking</label>
+                    <label class="opt-label"><input type="radio" name="q1" value="c"> c) has drunk</label>
+                    <label class="opt-label"><input type="radio" name="q1" value="d"> d) has been drinking</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="b" data-exp="Correct: b) is raining (Happening right now)">
+                <div class="q-text">2. Look out the window! It __________ very hard right now.</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q2" value="a"> a) rains</label>
+                    <label class="opt-label"><input type="radio" name="q2" value="b"> b) is raining</label>
+                    <label class="opt-label"><input type="radio" name="q2" value="c"> c) has rained</label>
+                    <label class="opt-label"><input type="radio" name="q2" value="d"> d) has been raining</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="d" data-exp="Correct: d) have been cleaning (Duration causing present tiredness)">
+                <div class="q-text">3. I am so tired because I __________ the house all morning.</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q3" value="a"> a) clean</label>
+                    <label class="opt-label"><input type="radio" name="q3" value="b"> b) am cleaning</label>
+                    <label class="opt-label"><input type="radio" name="q3" value="c"> c) have cleaned</label>
+                    <label class="opt-label"><input type="radio" name="q3" value="d"> d) have been cleaning</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="c" data-exp="Correct: c) has lost (Past action with present result)">
+                <div class="q-text">4. She cannot enter the house because she __________ her keys.</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q4" value="a"> a) loses</label>
+                    <label class="opt-label"><input type="radio" name="q4" value="b"> b) is losing</label>
+                    <label class="opt-label"><input type="radio" name="q4" value="c"> c) has lost</label>
+                    <label class="opt-label"><input type="radio" name="q4" value="d"> d) has been losing</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <div class="ex-card" id="ex2">
+            <div class="ex-header">Exercise 2</div>
+            <div class="q-block" data-type="mc" data-ans="a" data-exp="Correct: a) leaves (Fixed schedule/routine)">
+                <div class="q-text">1. The train to London __________ at 8:00 AM every day.</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q5" value="a"> a) leaves</label>
+                    <label class="opt-label"><input type="radio" name="q5" value="b"> b) is leaving</label>
+                    <label class="opt-label"><input type="radio" name="q5" value="c"> c) has left</label>
+                    <label class="opt-label"><input type="radio" name="q5" value="d"> d) has been leaving</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="b" data-exp="Correct: b) is sleeping (Action happening right now)">
+                <div class="q-text">2. Please be quiet! The baby __________ in the bedroom.</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q6" value="a"> a) sleeps</label>
+                    <label class="opt-label"><input type="radio" name="q6" value="b"> b) is sleeping</label>
+                    <label class="opt-label"><input type="radio" name="q6" value="c"> c) has slept</label>
+                    <label class="opt-label"><input type="radio" name="q6" value="d"> d) has been sleeping</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="d" data-exp="Correct: d) have / been learning (Duration up to now)">
+                <div class="q-text">3. How long __________ you __________ English?</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q7" value="a"> a) do / learn</label>
+                    <label class="opt-label"><input type="radio" name="q7" value="b"> b) are / learning</label>
+                    <label class="opt-label"><input type="radio" name="q7" value="c"> c) have / learned</label>
+                    <label class="opt-label"><input type="radio" name="q7" value="d"> d) have / been learning</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="c" data-exp="Correct: c) have seen (How many times / experience)">
+                <div class="q-text">4. I __________ that movie three times already; it is great.</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q8" value="a"> a) see</label>
+                    <label class="opt-label"><input type="radio" name="q8" value="b"> b) am seeing</label>
+                    <label class="opt-label"><input type="radio" name="q8" value="c"> c) have seen</label>
+                    <label class="opt-label"><input type="radio" name="q8" value="d"> d) have been seeing</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- PART 2 -->
+        <div class="part-title">
+            <span>Part 2: Complete with the Verb in Parentheses</span>
+            <span dir="rtl">ضع الفعل في الزمن الصحيح</span>
+        </div>
+
+        <div class="ex-card" id="ex3">
+            <div class="ex-header">Exercise 3</div>
+            <div class="q-block" data-type="text" data-ans="plays" data-exp="Correct answer: plays">
+                <div class="q-text">1. Ali usually __________ (play) football on Saturdays.</div>
+                <input type="text" class="text-input" placeholder="Type the correct verb form...">
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="text" data-ans="is ringing" data-exp="Correct answer: is ringing">
+                <div class="q-text">2. Listen! The phone __________ (ring) in the living room.</div>
+                <input type="text" class="text-input" placeholder="Type the correct verb form...">
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="text" data-ans="have been waiting|'ve been waiting" data-exp="Correct answer: have been waiting">
+                <div class="q-text">3. We __________ (wait) here for two hours, and the bus still has not arrived.</div>
+                <input type="text" class="text-input" placeholder="Type the correct verb form...">
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="text" data-ans="have already finished|'ve already finished" data-exp="Correct answer: have already finished">
+                <div class="q-text">4. I __________ (already / finish) my dinner, so I am not hungry.</div>
+                <input type="text" class="text-input" placeholder="Type the correct verb form...">
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <div class="ex-card" id="ex4">
+            <div class="ex-header">Exercise 4</div>
+            <div class="q-block" data-type="text" data-ans="rises" data-exp="Correct answer: rises">
+                <div class="q-text">1. The sun __________ (rise) in the east.</div>
+                <input type="text" class="text-input" placeholder="Type the correct verb form...">
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="text" data-ans="is getting|'s getting" data-exp="Correct answer: is getting">
+                <div class="q-text">2. Why are you wearing a jacket? — Because it __________ (get) cold right now.</div>
+                <input type="text" class="text-input" placeholder="Type the correct verb form...">
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="text" data-ans="has been crying|'s been crying" data-exp="Correct answer: has been crying">
+                <div class="q-text">3. She has red eyes because she __________ (cry) for the past hour.</div>
+                <input type="text" class="text-input" placeholder="Type the correct verb form...">
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="text" data-ans="have just arrived|'ve just arrived" data-exp="Correct answer: have just arrived">
+                <div class="q-text">4. They __________ (just / arrive) at the airport.</div>
+                <input type="text" class="text-input" placeholder="Type the correct verb form...">
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- PART 3 -->
+        <div class="part-title">
+            <span>Part 3: Which Sentence is Correct?</span>
+            <span dir="rtl">أي جملة صحيحة؟</span>
+        </div>
+
+        <div class="ex-card" id="ex5">
+            <div class="ex-header">Exercise 5</div>
+            <div class="q-block" data-type="mc" data-ans="b" data-exp="Correct: b) She drinks tea every morning.">
+                <div class="q-text">1. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q17" value="a"> a) She is drinking tea every morning.</label>
+                    <label class="opt-label"><input type="radio" name="q17" value="b"> b) She drinks tea every morning.</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="a" data-exp="Correct: a) Look! He is running so fast!">
+                <div class="q-text">2. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q18" value="a"> a) Look! He is running so fast!</label>
+                    <label class="opt-label"><input type="radio" name="q18" value="b"> b) Look! He runs so fast!</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="b" data-exp="Correct: b) I have known my best friend for ten years. ('know' is a stative verb)">
+                <div class="q-text">3. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q19" value="a"> a) I have been knowing my best friend for ten years.</label>
+                    <label class="opt-label"><input type="radio" name="q19" value="b"> b) I have known my best friend for ten years.</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="a" data-exp="Correct: a) My hands are dirty because I have been fixing my car.">
+                <div class="q-text">4. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q20" value="a"> a) My hands are dirty because I have been fixing my car.</label>
+                    <label class="opt-label"><input type="radio" name="q20" value="b"> b) My hands are dirty because I fix my car.</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <div class="ex-card" id="ex6">
+            <div class="ex-header">Exercise 6</div>
+            <div class="q-block" data-type="mc" data-ans="a" data-exp="Correct: a) Water boils at 100 degrees Celsius.">
+                <div class="q-text">1. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q21" value="a"> a) Water boils at 100 degrees Celsius.</label>
+                    <label class="opt-label"><input type="radio" name="q21" value="b"> b) Water is boiling at 100 degrees Celsius.</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="a" data-exp="Correct: a) What are you doing right now?">
+                <div class="q-text">2. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q22" value="a"> a) What are you doing right now?</label>
+                    <label class="opt-label"><input type="radio" name="q22" value="b"> b) What do you do right now?</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="b" data-exp="Correct: b) He has been working here for five hours.">
+                <div class="q-text">3. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q23" value="a"> a) He has worked here since five hours.</label>
+                    <label class="opt-label"><input type="radio" name="q23" value="b"> b) He has been working here for five hours.</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+            <div class="q-block" data-type="mc" data-ans="a" data-exp="Correct: a) I have written three letters this afternoon.">
+                <div class="q-text">4. Choose the correct sentence:</div>
+                <div class="options">
+                    <label class="opt-label"><input type="radio" name="q24" value="a"> a) I have written three letters this afternoon.</label>
+                    <label class="opt-label"><input type="radio" name="q24" value="b"> b) I have been writing three letters this afternoon.</label>
+                </div>
+                <div class="feedback"></div>
+            </div>
+        </div>
+
+        <button type="button" class="btn-submit" onclick="checkQuiz()">Check My Answers / تصحيح الإجابات</button>
+    </form>
+
+    <div id="score-banner">
+        <h2 id="score-text">Your Score: 0 / 24</h2>
+        <p id="score-msg"></p>
+    </div>
+</div>
+
+<script>
+function checkQuiz() {
+    const blocks = document.querySelectorAll('.q-block');
+    let score = 0;
+    const total = blocks.length;
+
+    blocks.forEach(block => {
+        const type = block.getAttribute('data-type');
+        const ans = block.getAttribute('data-ans');
+        const exp = block.getAttribute('data-exp');
+        const fb = block.querySelector('.feedback');
+        let isCorrect = false;
+
+        if (type === 'mc') {
+            const checked = block.querySelector('input[type="radio"]:checked');
+            if (checked && checked.value === ans) {
+                isCorrect = true;
+            }
+        } else if (type === 'text') {
+            const input = block.querySelector('.text-input');
+            const userVal = input.value.trim().toLowerCase().replace(/\s+/g, ' ');
+            const validAnswers = ans.split('|').map(a => a.toLowerCase());
+            if (validAnswers.includes(userVal)) {
+                isCorrect = true;
+            }
+        }
+
+        if (isCorrect) {
+            score++;
+            fb.className = 'feedback correct';
+            fb.textContent = '✅ ' + exp;
+        } else {
+            fb.className = 'feedback wrong';
+            fb.textContent = '❌ ' + exp;
+        }
+    });
+
+    const banner = document.getElementById('score-banner');
+    const scoreText = document.getElementById('score-text');
+    const scoreMsg = document.getElementById('score-msg');
+    banner.style.display = 'block';
+    scoreText.textContent = `Your Score: ${score} / ${total} (${Math.round((score/total)*100)}%)`;
+    if (score === total) {
+        scoreMsg.textContent = '🎉 Perfect Score! Amazing job! ممتاز جداً';
+    } else if (score >= 18) {
+        scoreMsg.textContent = '👏 Great job! You know the present tenses well.';
+    } else {
+        scoreMsg.textContent = '💪 Keep practicing! Review the corrections above.';
+    }
+    banner.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
