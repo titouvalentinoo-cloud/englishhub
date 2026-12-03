@@ -36,6 +36,7 @@ jobs:
           mkdir -p www
           cp -f index.html www/index.html
           cp -f icon.png www/icon.png
+          cp -f reading-*.js www/
           rm -rf www/quizzes
           cp -r quizzes www/quizzes
           npx cap sync android
